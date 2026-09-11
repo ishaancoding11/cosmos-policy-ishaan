@@ -27,11 +27,19 @@ from PIL import Image, ImageDraw, ImageFont
 from cosmos_policy.experiments.robot.robot_utils import DATE, DATE_TIME
 
 
-def get_libero_env(task, model_family, resolution=256):
-    """Initializes and returns the LIBERO environment, along with the task description."""
+def get_libero_env(task, model_family, resolution=256, robots=None):
+    """Initializes and returns the LIBERO environment, along with the task description.
+
+    `robots` defaults to LIBERO's own default (["Panda"]) when not given. For floor-domain
+    problems (e.g. libero_object tasks), LIBERO's Libero_Floor_Manipulation problem class
+    automatically prefixes each name with "OnTheGround" -- so pass robots=["SO101"], not
+    ["OnTheGroundSO101"].
+    """
     task_description = task.language
     task_bddl_file = os.path.join(get_libero_path("bddl_files"), task.problem_folder, task.bddl_file)
     env_args = {"bddl_file_name": task_bddl_file, "camera_heights": resolution, "camera_widths": resolution}
+    if robots is not None:
+        env_args["robots"] = robots
     env = OffScreenRenderEnv(**env_args)
     env.seed(0)  # IMPORTANT: seed seems to affect object positions even when using fixed initial state
     return env, task_description

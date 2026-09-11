@@ -1,0 +1,782 @@
+Uninstalled 1 package in 5ms
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 1 package in 39ms
+[08-01 02:28:03|CRITICAL|cosmos_policy/_src/predict2/checkpointer/dcp.py:188:<module>] for the back comptiable pytorch! New DefaultLoadPlanner class is created.
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /workspace/.venv/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+/workspace/.venv/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Using LIBERO constants:
+  NUM_ACTIONS_CHUNK = 16
+  ACTION_DIM = 7
+  PROPRIO_DIM = 9
+If needed, manually set the correct constants in `projects/cosmos/cosmos_policy/constants.py`!
+Downloading file from HuggingFace: nvidia/Cosmos-Policy-LIBERO-Predict2-2B/libero_t5_embeddings.pkl
+File downloaded successfully to: /root/.cache/huggingface/hub/models--nvidia--Cosmos-Policy-LIBERO-Predict2-2B/snapshots/cb689ec0e3347c13667d70a78a3447388f5c3bb8/libero_t5_embeddings.pkl
+Loaded T5 text embeddings from /root/.cache/huggingface/hub/models--nvidia--Cosmos-Policy-LIBERO-Predict2-2B/snapshots/cb689ec0e3347c13667d70a78a3447388f5c3bb8/libero_t5_embeddings.pkl onto device cuda:0
+Downloading file from HuggingFace: nvidia/Cosmos-Policy-LIBERO-Predict2-2B/libero_dataset_statistics.json
+File downloaded successfully to: /root/.cache/huggingface/hub/models--nvidia--Cosmos-Policy-LIBERO-Predict2-2B/snapshots/cb689ec0e3347c13667d70a78a3447388f5c3bb8/libero_dataset_statistics.json
+Instantiating pretrained Cosmos model...
+Detected HuggingFace repository: nvidia/Cosmos-Policy-LIBERO-Predict2-2B
+Downloading checkpoint from HuggingFace: nvidia/Cosmos-Policy-LIBERO-Predict2-2B
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 6511.21it/s]
+Checkpoint downloaded successfully to: /root/.cache/huggingface/hub/models--nvidia--Cosmos-Policy-LIBERO-Predict2-2B/snapshots/cb689ec0e3347c13667d70a78a3447388f5c3bb8
+[08-01 02:28:05|INFO|cosmos_policy/_src/imaginaire/visualize/video.py:31:<module>] No module named 'ffmpegcv'
+[08-01 02:28:05|CRITICAL|cosmos_policy/_src/imaginaire/utils/config_helper.py:192:import_all_modules_from_package] Reloading all modules from package cosmos_policy._src.predict2.configs.video2world.experiment
+[08-01 02:28:05|INFO|cosmos_policy/_src/predict2/datasets/augmentor_provider.py:94:augmentor_register] registering video_basic_augmentor_v1...
+[08-01 02:28:05|INFO|cosmos_policy/_src/predict2/datasets/augmentor_provider.py:94:augmentor_register] registering video_basic_augmentor_v2...
+[08-01 02:28:05|INFO|cosmos_policy/_src/predict2/datasets/augmentor_provider.py:94:augmentor_register] registering noframedrop_nocameramove_video_augmentor_v1...
+[08-01 02:28:05|INFO|cosmos_policy/_src/predict2/datasets/augmentor_provider.py:94:augmentor_register] registering nocameramove_video_augmentor_v1...
+[08-01 02:28:05|INFO|cosmos_policy/_src/predict2/datasets/augmentor_provider.py:94:augmentor_register] registering image_basic_augmentor...
+[08-01 02:28:05|INFO|cosmos_policy/_src/predict2/datasets/augmentor_provider.py:94:augmentor_register] registering image_basic_augmentor_without_embeddings...
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_face
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_crowded
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_high_motion
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_robotics
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_av
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_physical_ai
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_4k_cooldown
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_face_only2
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_crowded_only2
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_high_motion_only2
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_robotics_only2
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_av_only2
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_physical_ai_only2
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_4k_cooldown_only2
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_face_high_sigma
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_crowded_high_sigma
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_high_motion_high_sigma
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_robotics_high_sigma
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_av_high_sigma
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_physical_ai_high_sigma
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_4k_cooldown_high_sigma
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_face_high_sigma2
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_crowded_high_sigma2
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-1-Size-2B-Res-720-Fps-16-Note-rf_robotics_high_sigma2
+[08-01 02:28:07|INFO|cosmos_policy/_src/predict2/configs/video2world/experiment/specialized_model/SFT_2B_RF.py:853:<module>] Storing Stage-c_pt_4-Index-2-Size-2B-Res-720-Fps-16-Note-rf_with_edm_ckpt
+[08-01 02:28:07|CRITICAL|cosmos_policy/_src/imaginaire/utils/config_helper.py:192:import_all_modules_from_package] Reloading all modules from package cosmos_policy.config.experiment
+[08-01 02:28:07|INFO|cosmos_policy/_src/imaginaire/utils/checkpoint_db.py:927:get_checkpoint_by_hf] Downloading checkpoint from HuggingFace: nvidia/Cosmos-Predict2-2B-Video2World/model-480p-16fps.pt
+[08-01 02:28:07|INFO|cosmos_policy/_src/imaginaire/utils/checkpoint_db.py:927:get_checkpoint_by_hf] Downloading checkpoint from HuggingFace: nvidia/Cosmos-Policy-ALOHA-Predict2-2B/Cosmos-Policy-ALOHA-Predict2-2B.pt
+[08-01 02:28:07|INFO|cosmos_policy/config/experiment/cosmos_policy_experiment_configs.py:482:register_configs] Registering experiment: cosmos_predict2_2b_480p_libero
+[08-01 02:28:07|INFO|cosmos_policy/config/experiment/cosmos_policy_experiment_configs.py:482:register_configs] Registering experiment: cosmos_predict2_2b_480p_libero__inference_only
+[08-01 02:28:07|INFO|cosmos_policy/config/experiment/cosmos_policy_experiment_configs.py:482:register_configs] Registering experiment: cosmos_predict2_2b_480p_robocasa_50_demos_per_task
+[08-01 02:28:07|INFO|cosmos_policy/config/experiment/cosmos_policy_experiment_configs.py:482:register_configs] Registering experiment: cosmos_predict2_2b_480p_robocasa_50_demos_per_task__inference
+[08-01 02:28:07|INFO|cosmos_policy/config/experiment/cosmos_policy_experiment_configs.py:482:register_configs] Registering experiment: cosmos_predict2_2b_480p_aloha_185_demos_4_tasks_mixture_foldshirt15_candiesinbowl45_candyinbag45_eggplantchickenonplate80
+[08-01 02:28:07|INFO|cosmos_policy/config/experiment/cosmos_policy_experiment_configs.py:482:register_configs] Registering experiment: cosmos_predict2_2b_480p_aloha_185_demos_4_tasks_mixture_foldshirt15_candiesinbowl45_candyinbag45_eggplantchickenonplate80__inference_only
+[08-01 02:28:07|INFO|cosmos_policy/config/experiment/cosmos_policy_experiment_configs.py:482:register_configs] Registering experiment: cosmos_predict2_2b_480p_aloha_185_demos_4_tasks_mixture_foldshirt15_candiesinbowl45_candyinbag45_eggplantchickenonplate80__resumeFrom50K_648_rollouts_Vsprime_value_func
+[08-01 02:28:07|INFO|cosmos_policy/config/experiment/cosmos_policy_experiment_configs.py:482:register_configs] Registering experiment: cosmos_predict2_2b_480p_aloha_185_demos_4_tasks_mixture_foldshirt15_candiesinbowl45_candyinbag45_eggplantchickenonplate80__resumeFrom50K_648_rollouts_Vsprime_value_func__inference_only
+[08-01 02:28:08|INFO|cosmos_policy/_src/predict2/utils/model_loader.py:91:load_model_from_checkpoint] Overriding config checkpoint path with: /root/.cache/huggingface/hub/models--nvidia--Cosmos-Policy-LIBERO-Predict2-2B/snapshots/cb689ec0e3347c13667d70a78a3447388f5c3bb8/Cosmos-Policy-LIBERO-Predict2-2B.pt
+[08-01 02:28:08|INFO|cosmos_policy/_src/imaginaire/utils/misc.py:152:set_random_seed] Using random seed 0.
+[08-01 02:28:08|INFO|cosmos_policy/_src/predict2/utils/model_loader.py:111:load_model_from_checkpoint] Loading model from /root/.cache/huggingface/hub/models--nvidia--Cosmos-Policy-LIBERO-Predict2-2B/snapshots/cb689ec0e3347c13667d70a78a3447388f5c3bb8/Cosmos-Policy-LIBERO-Predict2-2B.pt
+[08-01 02:28:08|WARNING|cosmos_policy/_src/predict2/models/text2world_model.py:145:__init__] DiffusionModel: precision torch.bfloat16
+[08-01 02:28:08|INFO|cosmos_policy/_src/imaginaire/utils/checkpoint_db.py:927:get_checkpoint_by_hf] Downloading checkpoint from HuggingFace: nvidia/Cosmos-Predict2-2B-Video2World/tokenizer/tokenizer.pth
+[08-01 02:28:09|INFO|cosmos_policy/tokenizers/wan2pt1.py:165:_policy_video_vae] loading /root/.cache/huggingface/hub/models--nvidia--Cosmos-Predict2-2B-Video2World/snapshots/f50c09f5d8ab133a90cac3f4886a6471e9ba3f18/tokenizer/tokenizer.pth
+[08-01 02:28:09|INFO|cosmos_policy/_src/imaginaire/utils/timer.py:143:_log] Time spent on DiffusionModel: set_up_tokenizer: 1.40 s
+[08-01 02:28:09|CRITICAL|cosmos_policy/_src/predict2/models/text2world_model.py:173:__init__] Using mean loss reduce with loss scale 10.0
+[08-01 02:28:09|INFO|cosmos_policy/_src/predict2/conditioner.py:434:__init__] Initialized embedder #0-fps: 
+ ReMapkey 
+	input key: fps
+	Param count: 0 
+	Trainable: None
+	Dropout rate: 0.0
+	Output key: fps 
+	Dtype: None
+[08-01 02:28:09|INFO|cosmos_policy/_src/predict2/conditioner.py:434:__init__] Initialized embedder #1-padding_mask: 
+ ReMapkey 
+	input key: padding_mask
+	Param count: 0 
+	Trainable: None
+	Dropout rate: 0.0
+	Output key: padding_mask 
+	Dtype: None
+[08-01 02:28:09|INFO|cosmos_policy/_src/predict2/conditioner.py:434:__init__] Initialized embedder #2-text: 
+ TextAttr 
+	input key: ['t5_text_embeddings']
+	Param count: 0 
+	Trainable: None
+	Dropout rate: 0.0
+	Output key: [crossattn_emb]
+[08-01 02:28:09|INFO|cosmos_policy/_src/predict2/conditioner.py:434:__init__] Initialized embedder #3-use_video_condition: 
+ BooleanFlag 
+	input key: fps
+	Param count: 0 
+	Trainable: None
+	Dropout rate: 0.0
+	Output key: use_video_condition 
+	 This is a boolean flag
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1805:enable_selective_checkpoint] Enable selective checkpoint with predict2_2b_720, for every 1 blocks. Total blocks: 28
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 0
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 1
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 2
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 3
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 4
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 5
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 6
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 7
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 8
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 9
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 10
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 11
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 12
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 13
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 14
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 15
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 16
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 17
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 18
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 19
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 20
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 21
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 22
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 23
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 24
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 25
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 26
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/networks/minimal_v4_dit.py:1811:enable_selective_checkpoint] Enable selective checkpoint for block 27
+[08-01 02:28:10|INFO|cosmos_policy/_src/imaginaire/utils/timer.py:143:_log] Time spent on meta to cuda and broadcast model states: 0.17 s
+[08-01 02:28:10|INFO|cosmos_policy/_src/imaginaire/utils/timer.py:143:_log] Time spent on Creating PyTorch model: 0.39 s
+[08-01 02:28:10|INFO|cosmos_policy/_src/imaginaire/utils/timer.py:143:_log] Time spent on Creating PyTorch model and ema if enabled: 0.39 s
+[08-01 02:28:10|INFO|cosmos_policy/_src/imaginaire/utils/timer.py:143:_log] Time spent on DiffusionModel: set_up_model: 0.39 s
+[08-01 02:28:10|INFO|cosmos_policy/_src/imaginaire/utils/timer.py:143:_log] Time spent on instantiate model: 1.82 s
+[08-01 02:28:10|INFO|cosmos_policy/_src/predict2/utils/model_loader.py:227:load_model_state_dict_from_checkpoint] Loading model cached locally from /root/.cache/huggingface/hub/models--nvidia--Cosmos-Policy-LIBERO-Predict2-2B/snapshots/cb689ec0e3347c13667d70a78a3447388f5c3bb8/Cosmos-Policy-LIBERO-Predict2-2B.pt
+[08-01 02:28:16|CRITICAL|cosmos_policy/_src/predict2/models/text2world_model.py:839:load_state_dict] load model in non-strict mode
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.0.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.0.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.0.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.0.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.1.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.1.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.1.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.1.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.2.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.2.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.2.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.2.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.3.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.3.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.3.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.3.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.4.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.4.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.4.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.4.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.5.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.5.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.5.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.5.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.6.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.6.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.6.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.6.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.7.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.7.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.7.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.7.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.8.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.8.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.8.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.8.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.9.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.9.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.9.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.9.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.10.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.10.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.10.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.10.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.11.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.11.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.11.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.11.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.12.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.12.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.12.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.12.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.13.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.13.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.13.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.13.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.14.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.14.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.14.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.14.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.15.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.15.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.15.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.15.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.16.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.16.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.16.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.16.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.17.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.17.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.17.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.17.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.18.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.18.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.18.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.18.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.19.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.19.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.19.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.19.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.20.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.20.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.20.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.20.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.21.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.21.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.21.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.21.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.22.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.22.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.22.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.22.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.23.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.23.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.23.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.23.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.24.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.24.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.24.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.24.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.25.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.25.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.25.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.25.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.26.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.26.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.26.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.26.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.27.self_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.27.self_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.27.cross_attn.q_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key blocks.27.cross_attn.k_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|WARNING|cosmos_policy/_src/imaginaire/utils/checkpointer.py:451:non_strict_load_model] Skipping key t_embedding_norm._extra_state introduced by TransformerEngine for FP8 in the checkpoint.
+[08-01 02:28:16|CRITICAL|cosmos_policy/_src/predict2/models/text2world_model.py:840:load_state_dict] [RANK 0] _IncompatibleKeys(missing_keys=[], unexpected_keys=[], incorrect_shapes=[])
+INFO:cosmos_policy.experiments.robot.robot_utils:Logging to local log file: cosmos_policy/experiments/robot/libero/logs/ENV_EVAL-libero_object-cosmos-2026_08_01-02_28_04--custom_probe_alphabet_soup.txt
+INFO:cosmos_policy.experiments.robot.robot_utils:Eval config: PolicyEvalConfig(suite='libero', model_family='cosmos', config='cosmos_predict2_2b_480p_libero__inference_only', ckpt_path='nvidia/Cosmos-Policy-LIBERO-Predict2-2B', planning_model_config_name='', planning_model_ckpt_path='', config_file='cosmos_policy/config/config.py', use_third_person_image=True, num_third_person_images=1, use_wrist_image=True, num_wrist_images=1, use_proprio=True, flip_images=True, use_variance_scale=False, use_jpeg_compression=True, ar_future_prediction=False, ar_value_prediction=False, ar_qvalue_prediction=False, num_denoising_steps_action=5, num_denoising_steps_future_state=1, num_denoising_steps_value=1, unnormalize_actions=True, normalize_proprio=True, dataset_stats_path='nvidia/Cosmos-Policy-LIBERO-Predict2-2B/libero_dataset_statistics.json', t5_text_embeddings_path='nvidia/Cosmos-Policy-LIBERO-Predict2-2B/libero_t5_embeddings.pkl', trained_with_image_aug=True, chunk_size=16, num_open_loop_steps=16, deterministic=True, deterministic_reset=True, deterministic_reset_seed=42, use_ensemble_future_state_predictions=False, num_future_state_predictions_in_ensemble=3, future_state_ensemble_aggregation_scheme='average', use_ensemble_value_predictions=False, num_value_predictions_in_ensemble=5, value_ensemble_aggregation_scheme='average', search_depth=1, mask_current_state_action_for_value_prediction=False, mask_future_state_for_qvalue_prediction=False, num_queries_best_of_n=1, use_parallel_inference=False, available_gpus='0,1,2,3,4,5,6,7', parallel_timeout=15, task_suite_name='libero_object', num_trials_per_task=1, initial_states_path='DEFAULT', env_img_res=256, local_log_dir='cosmos_policy/experiments/robot/libero/logs/', run_id_note='custom_probe_alphabet_soup', use_wandb=False, wandb_entity='YOUR_ENTITY', wandb_project='YOUR_PROJECT', seed=195, randomize_seed=False, data_collection=False, jpeg_compress=True)
+INFO:cosmos_policy.experiments.robot.robot_utils:Using serial inference (parallel inference disabled)
+INFO:cosmos_policy.experiments.robot.robot_utils:Task suite: libero_object
+INFO:cosmos_policy.experiments.robot.robot_utils:Number of tasks: 1
+Eval config: PolicyEvalConfig(suite='libero', model_family='cosmos', config='cosmos_predict2_2b_480p_libero__inference_only', ckpt_path='nvidia/Cosmos-Policy-LIBERO-Predict2-2B', planning_model_config_name='', planning_model_ckpt_path='', config_file='cosmos_policy/config/config.py', use_third_person_image=True, num_third_person_images=1, use_wrist_image=True, num_wrist_images=1, use_proprio=True, flip_images=True, use_variance_scale=False, use_jpeg_compression=True, ar_future_prediction=False, ar_value_prediction=False, ar_qvalue_prediction=False, num_denoising_steps_action=5, num_denoising_steps_future_state=1, num_denoising_steps_value=1, unnormalize_actions=True, normalize_proprio=True, dataset_stats_path='nvidia/Cosmos-Policy-LIBERO-Predict2-2B/libero_dataset_statistics.json', t5_text_embeddings_path='nvidia/Cosmos-Policy-LIBERO-Predict2-2B/libero_t5_embeddings.pkl', trained_with_image_aug=True, chunk_size=16, num_open_loop_steps=16, deterministic=True, deterministic_reset=True, deterministic_reset_seed=42, use_ensemble_future_state_predictions=False, num_future_state_predictions_in_ensemble=3, future_state_ensemble_aggregation_scheme='average', use_ensemble_value_predictions=False, num_value_predictions_in_ensemble=5, value_ensemble_aggregation_scheme='average', search_depth=1, mask_current_state_action_for_value_prediction=False, mask_future_state_for_qvalue_prediction=False, num_queries_best_of_n=1, use_parallel_inference=False, available_gpus='0,1,2,3,4,5,6,7', parallel_timeout=15, task_suite_name='libero_object', num_trials_per_task=1, initial_states_path='DEFAULT', env_img_res=256, local_log_dir='cosmos_policy/experiments/robot/libero/logs/', run_id_note='custom_probe_alphabet_soup', use_wandb=False, wandb_entity='YOUR_ENTITY', wandb_project='YOUR_PROJECT', seed=195, randomize_seed=False, data_collection=False, jpeg_compress=True)
+Using serial inference (parallel inference disabled)
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Task suite: libero_object
+Number of tasks: 1
+  0%|          | 0/1 [00:00<?, ?it/s]INFO:cosmos_policy.experiments.robot.robot_utils:[TEST] Real task: '' -> Feeding model: 'pick up the alphabet soup and place it in the basket'
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /root/.cache/libero/assets
+[TEST] Real task: '' -> Feeding model: 'pick up the alphabet soup and place it in the basket'
+
+  0%|          | 0/1 [00:00<?, ?it/s][AINFO:cosmos_policy.experiments.robot.robot_utils:
+Task: pick up the alphabet soup and place it in the basket
+INFO:cosmos_policy.experiments.robot.robot_utils:Starting episode 1...
+
+Task: pick up the alphabet soup and place it in the basket
+Starting episode 1...
+[08-01 02:28:21|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 1.103 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=10: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 0.2396
+INFO:cosmos_policy.experiments.robot.robot_utils:t=10: Selected seed 195 with value = 0.2396
+Query 1/1: Action query time = 1.103 sec
+t=10: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2396
+t=10: Selected seed 195 with value = 0.2396
+t: 10	 action: [ 0.07  -0.003  0.018 -0.016  0.015 -0.004 -1.005]
+t: 11	 action: [ 7.643e-02 -2.669e-02  2.353e-02 -2.237e-02  3.645e-02 -3.140e-04 -1.003e+00]
+t: 12	 action: [ 1.224e-01 -6.830e-02  4.590e-02 -1.849e-02  5.157e-02 -2.858e-04 -1.003e+00]
+t: 13	 action: [ 0.148 -0.164  0.061 -0.017  0.069  0.001 -1.003]
+t: 14	 action: [ 0.181 -0.292  0.086 -0.011  0.067 -0.001 -1.001]
+t: 15	 action: [ 0.204 -0.401  0.078 -0.004  0.066 -0.004 -1.003]
+t: 16	 action: [ 0.202 -0.535  0.094 -0.002  0.057 -0.003 -1.001]
+t: 17	 action: [ 0.194 -0.587  0.071 -0.002  0.051 -0.006 -1.003]
+t: 18	 action: [ 1.678e-01 -6.690e-01  5.643e-02  8.128e-04  5.331e-02 -1.126e-02 -1.003e+00]
+t: 19	 action: [ 0.161 -0.696  0.036  0.002  0.051 -0.016 -1.001]
+t: 20	 action: [ 0.148 -0.747  0.025  0.003  0.049 -0.015 -1.005]
+t: 21	 action: [ 0.142 -0.781  0.012  0.005  0.046 -0.018 -1.003]
+t: 22	 action: [ 0.131 -0.811  0.007  0.01   0.043 -0.018 -1.   ]
+t: 23	 action: [ 0.122 -0.835  0.003  0.01   0.04  -0.019 -1.004]
+t: 24	 action: [ 0.108 -0.863  0.002  0.015  0.034 -0.019 -1.002]
+t: 25	 action: [ 0.101 -0.862  0.007  0.016  0.033 -0.02  -1.003]
+[08-01 02:28:22|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.520 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=26: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 0.3077
+INFO:cosmos_policy.experiments.robot.robot_utils:t=26: Selected seed 195 with value = 0.3077
+Query 1/1: Action query time = 0.520 sec
+t=26: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3077
+t=26: Selected seed 195 with value = 0.3077
+t: 26	 action: [ 1.115e-01 -9.008e-01  8.250e-04  2.139e-02  2.179e-02 -3.922e-03 -1.003e+00]
+t: 27	 action: [ 1.047e-01 -9.044e-01  7.189e-04  2.255e-02  1.339e-02 -4.135e-03 -1.003e+00]
+t: 28	 action: [ 0.102 -0.898  0.006  0.025  0.009 -0.008 -1.003]
+t: 29	 action: [ 0.097 -0.88   0.001  0.023  0.003 -0.008 -1.003]
+t: 30	 action: [ 0.108 -0.847 -0.015  0.023  0.003 -0.009 -1.   ]
+t: 31	 action: [ 0.128 -0.808 -0.029  0.018  0.002 -0.009 -1.005]
+t: 32	 action: [ 0.151 -0.733 -0.072  0.014  0.003 -0.012 -1.001]
+t: 33	 action: [ 0.171 -0.658 -0.085  0.006  0.001 -0.012 -1.002]
+t: 34	 action: [ 2.255e-01 -5.774e-01 -1.240e-01  2.321e-04 -7.628e-04 -1.288e-02 -1.002e+00]
+t: 35	 action: [ 2.548e-01 -4.720e-01 -1.735e-01  6.502e-04 -9.734e-03 -1.652e-02 -1.004e+00]
+t: 36	 action: [ 2.735e-01 -3.800e-01 -2.075e-01 -3.970e-04 -2.123e-02 -1.521e-02 -1.001e+00]
+t: 37	 action: [ 3.041e-01 -2.935e-01 -2.960e-01 -8.324e-04 -3.388e-02 -1.469e-02 -1.002e+00]
+t: 38	 action: [ 0.299 -0.225 -0.355 -0.002 -0.039 -0.011 -0.998]
+t: 39	 action: [ 0.321 -0.17  -0.448 -0.003 -0.041 -0.006 -1.005]
+t: 40	 action: [ 0.28  -0.122 -0.532 -0.008 -0.044 -0.001 -0.999]
+t: 41	 action: [ 2.735e-01 -9.697e-02 -6.098e-01 -8.733e-03 -3.652e-02 -3.970e-04 -1.002e+00]
+[08-01 02:28:23|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.530 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=42: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 0.3572
+INFO:cosmos_policy.experiments.robot.robot_utils:t=42: Selected seed 195 with value = 0.3572
+Query 1/1: Action query time = 0.530 sec
+t=42: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3572
+t=42: Selected seed 195 with value = 0.3572
+t: 42	 action: [ 0.24  -0.088 -0.645 -0.03  -0.055 -0.002 -1.001]
+t: 43	 action: [ 1.882e-01 -7.473e-02 -6.881e-01 -2.725e-02 -5.682e-02 -5.999e-05 -1.005e+00]
+t: 44	 action: [ 0.124 -0.074 -0.726 -0.027 -0.053 -0.002 -1.   ]
+t: 45	 action: [ 6.213e-02 -6.507e-02 -7.798e-01 -2.019e-02 -5.606e-02 -4.373e-04 -1.004e+00]
+t: 46	 action: [ 1.168e-02 -7.048e-02 -8.271e-01 -1.684e-02 -5.415e-02 -7.044e-04 -9.983e-01]
+t: 47	 action: [ 1.125e-02 -3.935e-02 -8.619e-01 -1.465e-02 -5.492e-02 -3.976e-04 -1.004e+00]
+t: 48	 action: [-0.008 -0.021 -0.877 -0.01  -0.057  0.003 -1.   ]
+t: 49	 action: [-0.055 -0.012 -0.879 -0.011 -0.057  0.004 -1.002]
+t: 50	 action: [-0.109  0.015 -0.851 -0.015 -0.058  0.003 -1.002]
+t: 51	 action: [-0.173  0.02  -0.812 -0.021 -0.056  0.006 -1.003]
+t: 52	 action: [-0.194  0.034 -0.784 -0.019 -0.055  0.006 -0.999]
+t: 53	 action: [-0.265  0.003 -0.754 -0.014 -0.051  0.006 -1.004]
+t: 54	 action: [-0.317 -0.025 -0.719 -0.01  -0.041  0.007 -1.001]
+t: 55	 action: [-3.697e-01 -8.577e-02 -7.216e-01  5.015e-04 -3.201e-02  5.368e-03 -1.004e+00]
+t: 56	 action: [-4.328e-01 -1.755e-01 -6.940e-01  1.591e-04 -2.600e-02  3.745e-03 -9.991e-01]
+t: 57	 action: [-0.451 -0.2   -0.66   0.001 -0.012  0.003 -1.002]
+[08-01 02:28:24|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.523 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=58: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 0.4259
+INFO:cosmos_policy.experiments.robot.robot_utils:t=58: Selected seed 195 with value = 0.4259
+Query 1/1: Action query time = 0.523 sec
+t=58: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4259
+t=58: Selected seed 195 with value = 0.4259
+t: 58	 action: [-1.841e-01 -8.894e-02 -5.691e-01 -3.642e-03  1.196e-04  1.115e-02 -1.004e+00]
+t: 59	 action: [-0.195 -0.059 -0.543 -0.004  0.002  0.012 -1.025]
+t: 60	 action: [-0.244 -0.023 -0.492 -0.006 -0.001  0.012  1.003]
+t: 61	 action: [-0.237 -0.009 -0.423 -0.011  0.004  0.008  1.   ]
+t: 62	 action: [-0.199 -0.002 -0.319 -0.014  0.007  0.006  0.998]
+t: 63	 action: [-0.179  0.004 -0.185 -0.023  0.017  0.006  0.996]
+t: 64	 action: [-8.636e-02 -2.679e-03 -4.141e-02 -2.525e-02  2.807e-02  3.773e-04  9.965e-01]
+t: 65	 action: [-1.489e-02 -1.245e-03  2.426e-02 -3.387e-02  3.303e-02  9.601e-04  1.003e+00]
+t: 66	 action: [ 2.113e-03 -5.870e-03  2.461e-01 -3.713e-02  4.324e-02  3.404e-04  1.002e+00]
+t: 67	 action: [ 0.012 -0.01   0.438 -0.034  0.054 -0.003  1.001]
+t: 68	 action: [ 0.015 -0.01   0.632 -0.023  0.061 -0.006  1.002]
+t: 69	 action: [ 0.017 -0.004  0.803 -0.011  0.064 -0.011  1.001]
+t: 70	 action: [ 0.017  0.024  0.918 -0.003  0.065 -0.015  1.001]
+t: 71	 action: [ 1.164e-02  6.288e-02  9.299e-01 -3.642e-04  5.831e-02 -1.558e-02  1.004e+00]
+t: 72	 action: [ 0.007  0.1    0.944 -0.003  0.048 -0.016  1.001]
+t: 73	 action: [ 0.005  0.131  0.939 -0.002  0.036 -0.012  1.004]
+[08-01 02:28:26|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.519 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=74: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 0.3474
+INFO:cosmos_policy.experiments.robot.robot_utils:t=74: Selected seed 195 with value = 0.3474
+Query 1/1: Action query time = 0.519 sec
+t=74: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3474
+t=74: Selected seed 195 with value = 0.3474
+t: 74	 action: [-0.134  0.031  0.563  0.002  0.03  -0.013  1.004]
+t: 75	 action: [-0.17   0.023  0.497  0.006  0.007 -0.014  1.011]
+t: 76	 action: [-0.119  0.005  0.332  0.002  0.002 -0.006  1.024]
+t: 77	 action: [-0.054  0.021  0.181  0.004 -0.002 -0.007 -1.   ]
+t: 78	 action: [ 0.005  0.028  0.008  0.001 -0.004 -0.002 -1.005]
+t: 79	 action: [ 0.029  0.044 -0.094  0.007 -0.017 -0.003 -0.995]
+t: 80	 action: [ 3.875e-02  9.920e-02 -2.633e-01 -8.286e-04 -2.425e-02 -2.641e-05 -1.006e+00]
+t: 81	 action: [ 0.045  0.07  -0.452  0.001 -0.041  0.002 -1.012]
+t: 82	 action: [-0.003  0.124 -0.511  0.003 -0.037  0.001 -1.009]
+t: 83	 action: [-0.006  0.085 -0.606  0.002 -0.047  0.007 -1.002]
+t: 84	 action: [-0.013  0.043 -0.713  0.007 -0.044  0.005 -1.003]
+t: 85	 action: [-0.026 -0.005 -0.763  0.006 -0.051  0.01  -0.998]
+t: 86	 action: [-0.115 -0.01  -0.834  0.011 -0.05   0.008 -1.001]
+t: 87	 action: [-0.178 -0.048 -0.842  0.007 -0.039  0.006 -1.004]
+t: 88	 action: [-0.223 -0.128 -0.829  0.009 -0.033  0.008 -1.001]
+t: 89	 action: [-0.265 -0.189 -0.791  0.004 -0.026  0.003 -0.999]
+[08-01 02:28:27|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.523 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=90: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 0.3911
+INFO:cosmos_policy.experiments.robot.robot_utils:t=90: Selected seed 195 with value = 0.3911
+Query 1/1: Action query time = 0.523 sec
+t=90: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3911
+t=90: Selected seed 195 with value = 0.3911
+t: 90	 action: [-0.197  0.003 -0.664 -0.002 -0.004  0.028 -1.002]
+t: 91	 action: [-1.691e-01 -1.349e-02 -6.459e-01 -6.827e-04 -1.729e-03  2.480e-02 -1.008e+00]
+t: 92	 action: [-0.183 -0.014 -0.614  0.002 -0.003  0.025 -1.041]
+t: 93	 action: [-1.597e-01 -4.777e-02 -5.777e-01  7.616e-04 -1.743e-03  2.146e-02  9.929e-01]
+t: 94	 action: [-1.441e-01 -3.571e-02 -4.577e-01  7.644e-04 -1.157e-04  1.496e-02  9.966e-01]
+t: 95	 action: [-1.277e-01 -2.669e-02 -3.179e-01 -6.011e-04  4.777e-03  1.085e-02  1.004e+00]
+t: 96	 action: [-0.075 -0.018 -0.13  -0.007  0.017  0.001  0.996]
+t: 97	 action: [-5.075e-02 -6.339e-03 -2.863e-02 -1.003e-02  2.243e-02 -7.255e-04  9.956e-01]
+t: 98	 action: [-0.008 -0.02  -0.027 -0.013  0.031 -0.001  0.999]
+t: 99	 action: [-0.002 -0.014  0.128 -0.019  0.039 -0.006  1.003]
+t: 100	 action: [-0.001 -0.009  0.247 -0.024  0.048 -0.013  0.999]
+t: 101	 action: [ 0.006 -0.005  0.451 -0.023  0.056 -0.013  1.001]
+t: 102	 action: [-0.001  0.031  0.652 -0.022  0.064 -0.018  0.999]
+t: 103	 action: [ 0.006  0.077  0.784 -0.014  0.07  -0.013  1.008]
+t: 104	 action: [-3.334e-04  1.266e-01  8.625e-01 -1.108e-02  6.809e-02 -1.081e-02  1.003e+00]
+t: 105	 action: [ 0.009  0.196  0.912 -0.006  0.066 -0.007  1.006]
+[08-01 02:28:28|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.518 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=106: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 0.4726
+INFO:cosmos_policy.experiments.robot.robot_utils:t=106: Selected seed 195 with value = 0.4726
+Query 1/1: Action query time = 0.518 sec
+t=106: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4726
+t=106: Selected seed 195 with value = 0.4726
+t: 106	 action: [ 8.700e-02  2.132e-02  9.066e-01 -5.702e-04  4.421e-02 -2.579e-02  9.985e-01]
+t: 107	 action: [ 9.888e-02  6.471e-02  9.162e-01  2.152e-04  4.434e-02 -1.821e-02  9.969e-01]
+t: 108	 action: [ 0.092  0.088  0.93   0.002  0.043 -0.011  0.999]
+t: 109	 action: [ 1.029e-01  1.378e-01  9.267e-01 -5.863e-04  3.944e-02 -6.373e-03  9.984e-01]
+t: 110	 action: [ 0.086  0.165  0.933  0.002  0.043 -0.003  1.001]
+t: 111	 action: [ 6.951e-02  2.094e-01  9.330e-01  1.037e-03  4.960e-02 -1.074e-04  1.001e+00]
+t: 112	 action: [4.523e-02 2.357e-01 9.343e-01 1.799e-03 5.290e-02 5.932e-04 9.992e-01]
+t: 113	 action: [2.922e-02 3.120e-01 9.239e-01 2.411e-04 5.494e-02 1.710e-03 9.989e-01]
+t: 114	 action: [ 2.949e-02  2.800e-01  8.791e-01 -6.491e-04  6.102e-02  2.634e-04  1.002e+00]
+t: 115	 action: [ 1.357e-02  3.562e-01  7.972e-01 -5.929e-04  4.774e-02  1.056e-03  9.998e-01]
+t: 116	 action: [0.042 0.416 0.721 0.002 0.033 0.002 0.997]
+t: 117	 action: [0.119 0.522 0.638 0.004 0.021 0.004 0.998]
+t: 118	 action: [0.122 0.596 0.552 0.011 0.008 0.006 1.002]
+t: 119	 action: [0.212 0.694 0.496 0.018 0.005 0.004 1.003]
+t: 120	 action: [0.213 0.702 0.433 0.018 0.004 0.009 1.   ]
+t: 121	 action: [0.233 0.758 0.385 0.022 0.001 0.009 1.001]
+[08-01 02:28:29|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.528 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=122: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 0.5497
+INFO:cosmos_policy.experiments.robot.robot_utils:t=122: Selected seed 195 with value = 0.5497
+Query 1/1: Action query time = 0.528 sec
+t=122: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.5497
+t=122: Selected seed 195 with value = 0.5497
+t: 122	 action: [ 2.363e-01  7.150e-01  5.575e-01 -1.344e-03  1.427e-02  5.321e-04  9.976e-01]
+t: 123	 action: [ 2.815e-01  7.552e-01  4.792e-01 -1.434e-03  1.352e-02  4.648e-04  1.000e+00]
+t: 124	 action: [ 2.949e-01  7.648e-01  4.373e-01 -8.832e-04  9.962e-03  2.157e-04  9.992e-01]
+t: 125	 action: [ 3.114e-01  7.802e-01  3.539e-01 -1.928e-03  6.808e-03  3.281e-04  1.001e+00]
+t: 126	 action: [ 3.010e-01  7.773e-01  2.913e-01 -8.347e-04  3.166e-03  7.462e-04  1.003e+00]
+t: 127	 action: [2.912e-01 7.868e-01 2.337e-01 3.845e-04 1.418e-03 3.789e-04 1.001e+00]
+t: 128	 action: [ 2.857e-01  7.916e-01  1.931e-01  9.472e-04 -6.621e-04  3.086e-04  1.000e+00]
+t: 129	 action: [ 2.805e-01  7.905e-01  1.651e-01  7.072e-04 -3.246e-04 -2.623e-04  1.002e+00]
+t: 130	 action: [ 2.824e-01  7.895e-01  1.873e-01 -5.135e-05 -6.919e-04  2.151e-05  9.988e-01]
+t: 131	 action: [ 2.926e-01  7.905e-01  1.498e-01 -2.022e-04 -1.529e-03  8.608e-04  1.001e+00]
+t: 132	 action: [ 2.890e-01  7.867e-01  1.323e-01 -7.655e-04 -8.015e-04  3.852e-05  1.000e+00]
+t: 133	 action: [ 3.116e-01  7.861e-01  9.354e-02 -1.665e-04  8.317e-04  1.669e-04  1.002e+00]
+t: 134	 action: [ 3.130e-01  7.887e-01  7.273e-02 -1.679e-04  1.236e-03  1.289e-03  1.002e+00]
+t: 135	 action: [ 3.257e-01  7.837e-01  4.689e-02 -2.854e-05 -1.001e-03  4.912e-05  1.002e+00]
+t: 136	 action: [ 3.474e-01  7.842e-01  2.514e-02 -9.169e-04 -5.863e-03  6.936e-04  1.002e+00]
+t: 137	 action: [ 3.651e-01  7.742e-01  1.199e-02 -2.628e-04 -1.889e-02  6.655e-04  1.002e+00]
+[08-01 02:28:31|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.524 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=138: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 0.6519
+INFO:cosmos_policy.experiments.robot.robot_utils:t=138: Selected seed 195 with value = 0.6519
+Query 1/1: Action query time = 0.524 sec
+t=138: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.6519
+t=138: Selected seed 195 with value = 0.6519
+t: 138	 action: [ 2.834e-01  7.968e-01  1.139e-01 -3.458e-03 -6.170e-04  8.088e-04  1.001e+00]
+t: 139	 action: [ 2.944e-01  7.968e-01  6.369e-02 -1.069e-03 -2.590e-03  8.409e-04  1.002e+00]
+t: 140	 action: [ 2.968e-01  7.964e-01  5.090e-02 -2.252e-03 -4.213e-03  8.238e-04  9.989e-01]
+t: 141	 action: [ 2.996e-01  7.941e-01  1.542e-02 -1.894e-03 -7.525e-03  4.302e-04  1.002e+00]
+t: 142	 action: [ 0.294  0.802  0.005 -0.003 -0.011  0.002  1.002]
+t: 143	 action: [ 2.911e-01  8.006e-01 -3.401e-03  1.029e-03 -1.184e-02 -5.137e-04  1.002e+00]
+t: 144	 action: [ 2.890e-01  8.017e-01 -8.575e-03 -7.845e-04 -1.543e-02  6.354e-04  1.000e+00]
+t: 145	 action: [ 2.846e-01  8.003e-01 -6.091e-03  3.383e-04 -1.365e-02 -1.185e-03  1.002e+00]
+t: 146	 action: [ 0.291  0.796 -0.006 -0.002 -0.012 -0.001  1.   ]
+t: 147	 action: [ 2.973e-01  7.905e-01 -6.466e-03 -5.740e-06 -1.500e-02 -4.886e-04  1.001e+00]
+t: 148	 action: [ 3.103e-01  7.902e-01 -2.122e-03 -3.559e-04 -1.178e-02  1.944e-05  9.995e-01]
+t: 149	 action: [ 3.293e-01  7.851e-01 -5.310e-03  4.602e-04 -2.040e-02 -6.107e-04  1.003e+00]
+t: 150	 action: [ 3.369e-01  7.902e-01 -5.852e-03 -2.745e-04 -2.437e-02  9.817e-04  1.001e+00]
+t: 151	 action: [ 3.509e-01  7.887e-01 -1.289e-02 -2.898e-04 -3.160e-02 -6.126e-04  1.002e+00]
+t: 152	 action: [ 3.870e-01  7.841e-01 -2.433e-02 -4.946e-04 -4.036e-02  5.635e-04  1.003e+00]
+t: 153	 action: [ 4.130e-01  7.775e-01 -3.369e-02  3.430e-04 -4.874e-02 -1.731e-03  1.002e+00]
+[08-01 02:28:32|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.521 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=154: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 0.7670
+INFO:cosmos_policy.experiments.robot.robot_utils:t=154: Selected seed 195 with value = 0.7670
+Query 1/1: Action query time = 0.521 sec
+t=154: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.7670
+t=154: Selected seed 195 with value = 0.7670
+t: 154	 action: [ 0.388  0.766 -0.009 -0.002 -0.013 -0.001  1.003]
+t: 155	 action: [ 3.946e-01  7.740e-01 -7.604e-03 -2.315e-04 -1.006e-02 -1.725e-03  1.004e+00]
+t: 156	 action: [ 0.372  0.771 -0.018 -0.002 -0.011 -0.001  1.001]
+t: 157	 action: [ 3.965e-01  7.511e-01 -4.599e-02 -9.953e-04 -6.878e-03 -3.110e-04  1.002e+00]
+t: 158	 action: [ 3.747e-01  7.331e-01 -1.073e-01 -6.672e-04 -1.705e-02 -1.345e-03  1.000e+00]
+t: 159	 action: [ 0.384  0.689 -0.194 -0.001 -0.025 -0.005  1.003]
+t: 160	 action: [ 3.685e-01  6.201e-01 -2.672e-01 -4.737e-04 -3.584e-02 -1.955e-02  1.001e+00]
+t: 161	 action: [ 0.319  0.585 -0.381 -0.002 -0.053 -0.03   1.001]
+t: 162	 action: [ 0.263  0.525 -0.419 -0.002 -0.069 -0.041  1.003]
+t: 163	 action: [ 1.568e-01  4.253e-01 -4.983e-01  4.469e-06 -7.251e-02 -3.711e-02  9.990e-01]
+t: 164	 action: [ 0.024  0.325 -0.607  0.01  -0.058 -0.029  1.001]
+t: 165	 action: [-0.03   0.2   -0.683  0.022 -0.049 -0.017  0.999]
+t: 166	 action: [-0.165  0.104 -0.752  0.03  -0.037 -0.009  1.002]
+t: 167	 action: [-0.313  0.033 -0.792  0.033 -0.025  0.002  1.001]
+t: 168	 action: [-0.386  0.003 -0.809  0.039 -0.026 -0.002  1.003]
+t: 169	 action: [-0.468 -0.008 -0.803  0.039 -0.024  0.001  1.001]
+[08-01 02:28:33|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.520 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=170: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 0.9256
+INFO:cosmos_policy.experiments.robot.robot_utils:t=170: Selected seed 195 with value = 0.9256
+Query 1/1: Action query time = 0.520 sec
+t=170: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.9256
+t=170: Selected seed 195 with value = 0.9256
+t: 170	 action: [-2.122e-01  2.175e-02 -5.899e-01  1.587e-05 -1.895e-03 -8.746e-04  1.002e+00]
+t: 171	 action: [-2.251e-01  2.043e-02 -5.932e-01  7.509e-04  2.113e-03  1.493e-03  1.002e+00]
+t: 172	 action: [-1.737e-01  1.396e-02 -5.288e-01  1.788e-03  8.423e-04 -8.150e-04  1.002e+00]
+t: 173	 action: [-8.833e-02  9.961e-03 -4.698e-01  6.630e-04  5.209e-03 -5.666e-04  9.974e-01]
+t: 174	 action: [-3.132e-02  1.012e-02 -3.484e-01  8.745e-04  4.848e-03 -2.690e-04  1.012e+00]
+t: 175	 action: [-1.103e-02  1.238e-02 -2.504e-01  2.674e-03  1.164e-02  6.502e-04  1.005e+00]
+t: 176	 action: [-7.473e-03  1.876e-03 -1.014e-01  9.990e-04  2.966e-02 -4.537e-04  9.947e-01]
+t: 177	 action: [ 0.004  0.009 -0.024  0.001  0.045 -0.004 -0.994]
+t: 178	 action: [-0.003 -0.003 -0.009  0.004  0.028 -0.007 -1.004]
+t: 179	 action: [ 2.034e-02 -1.378e-02  7.649e-02 -6.912e-04  2.521e-02 -1.299e-02 -1.003e+00]
+t: 180	 action: [ 0.069  0.002  0.22  -0.002  0.044 -0.014 -1.007]
+t: 181	 action: [ 0.121  0.002  0.357 -0.002  0.045 -0.019 -1.002]
+t: 182	 action: [ 0.123  0.009  0.426 -0.001  0.057 -0.023 -1.001]
+t: 183	 action: [ 0.103  0.007  0.497  0.001  0.06  -0.022 -1.004]
+t: 184	 action: [ 0.084  0.002  0.52   0.002  0.051 -0.03  -1.004]
+t: 185	 action: [ 0.036  0.002  0.497  0.001  0.041 -0.028 -1.004]
+[08-01 02:28:34|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.518 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=186: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 1.0000
+INFO:cosmos_policy.experiments.robot.robot_utils:t=186: Selected seed 195 with value = 1.0000
+Query 1/1: Action query time = 0.518 sec
+t=186: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=186: Selected seed 195 with value = 1.0000
+t: 186	 action: [ 1.143e-03  6.958e-03  2.436e-01 -2.350e-04  5.139e-02 -5.147e-03 -1.000e+00]
+t: 187	 action: [ 1.348e-03  8.313e-03  2.196e-01 -9.539e-04  4.557e-02 -3.604e-03 -1.001e+00]
+t: 188	 action: [ 1.681e-03  8.369e-03  1.881e-01 -5.472e-04  4.370e-02 -2.642e-03 -9.985e-01]
+t: 189	 action: [-2.411e-04  1.490e-02  1.630e-01 -9.261e-04  3.683e-02 -1.650e-03 -1.001e+00]
+t: 190	 action: [ 2.414e-03  1.802e-02  1.295e-01  6.595e-05  3.155e-02 -1.797e-03 -1.000e+00]
+t: 191	 action: [ 3.935e-03  2.445e-02  9.530e-02 -9.346e-04  2.138e-02 -8.041e-04 -1.003e+00]
+t: 192	 action: [ 1.068e-03  1.869e-02  5.554e-02 -3.549e-05  9.372e-03  4.290e-04 -9.988e-01]
+t: 193	 action: [ 3.012e-04  2.778e-02  1.984e-02 -1.542e-03  1.143e-03 -9.028e-05 -1.001e+00]
+t: 194	 action: [ 7.809e-04  2.266e-02  2.116e-03 -7.532e-04  2.536e-04 -2.623e-04 -1.001e+00]
+t: 195	 action: [ 2.335e-03  2.438e-02 -3.009e-03 -1.223e-03 -4.698e-04 -1.529e-04 -1.001e+00]
+t: 196	 action: [-1.440e-03  2.959e-02 -2.316e-03 -1.137e-03 -3.801e-04 -4.454e-05 -1.000e+00]
+t: 197	 action: [ 7.707e-04  2.869e-02 -3.003e-03 -1.504e-03 -7.910e-04  2.749e-04 -1.001e+00]
+t: 198	 action: [ 1.036e-03  2.943e-02  3.296e-04 -3.050e-04 -1.272e-03 -5.547e-06 -9.989e-01]
+t: 199	 action: [ 5.106e-03  2.826e-02 -1.817e-04 -9.654e-04 -1.088e-03 -1.997e-04 -1.001e+00]
+t: 200	 action: [ 4.236e-04  3.103e-02 -1.925e-03 -7.138e-04 -2.920e-03 -6.583e-05 -1.001e+00]
+t: 201	 action: [ 3.516e-03  2.979e-02 -1.338e-03 -1.078e-03 -1.623e-03  4.900e-05 -1.002e+00]
+[08-01 02:28:36|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.522 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=202: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 1.0000
+INFO:cosmos_policy.experiments.robot.robot_utils:t=202: Selected seed 195 with value = 1.0000
+Query 1/1: Action query time = 0.522 sec
+t=202: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=202: Selected seed 195 with value = 1.0000
+t: 202	 action: [ 2.874e-03  4.928e-02  2.857e-02 -2.512e-03  1.718e-04 -3.083e-04 -1.001e+00]
+t: 203	 action: [ 4.415e-03  4.836e-02  2.143e-02 -4.938e-04  6.143e-04  9.303e-04 -1.003e+00]
+t: 204	 action: [ 2.741e-03  5.492e-02  1.923e-02 -2.159e-03 -4.898e-04 -3.725e-04 -9.985e-01]
+t: 205	 action: [ 3.573e-03  5.359e-02  1.759e-02 -1.122e-03  7.968e-04  8.067e-04 -1.002e+00]
+t: 206	 action: [ 2.485e-03  5.275e-02  2.298e-02 -1.828e-03  3.632e-04  1.427e-03 -1.001e+00]
+t: 207	 action: [ 3.385e-03  4.897e-02  1.931e-02 -3.756e-04  4.186e-04  8.229e-04 -1.002e+00]
+t: 208	 action: [ 2.403e-03  5.358e-02  2.084e-02 -1.805e-03 -1.656e-04  9.019e-04 -9.983e-01]
+t: 209	 action: [ 2.263e-03  5.001e-02  1.697e-02 -8.992e-04  8.850e-04  5.390e-04 -1.000e+00]
+t: 210	 action: [ 2.953e-03  5.624e-02  2.397e-02 -2.658e-03 -4.196e-04  2.864e-04 -9.991e-01]
+t: 211	 action: [ 3.744e-03  5.164e-02  1.971e-02 -9.286e-04  2.762e-04  6.851e-04 -1.003e+00]
+t: 212	 action: [ 3.089e-03  5.627e-02  1.887e-02 -2.747e-03 -3.088e-04 -2.193e-04 -9.994e-01]
+t: 213	 action: [ 3.491e-03  5.470e-02  2.020e-02 -1.012e-03  6.024e-04  3.754e-04 -1.003e+00]
+t: 214	 action: [ 1.690e-03  5.337e-02  2.255e-02 -2.351e-03  1.758e-04  9.282e-04 -9.979e-01]
+t: 215	 action: [ 4.424e-03  4.790e-02  1.944e-02 -7.489e-04  7.282e-04  9.632e-04 -1.002e+00]
+t: 216	 action: [ 2.311e-03  5.427e-02  1.889e-02 -2.601e-03  2.832e-04  2.630e-04 -9.990e-01]
+t: 217	 action: [ 3.349e-03  4.874e-02  1.871e-02 -2.715e-05  7.472e-04  7.926e-04 -1.001e+00]
+[08-01 02:28:37|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.520 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=218: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 1.0000
+INFO:cosmos_policy.experiments.robot.robot_utils:t=218: Selected seed 195 with value = 1.0000
+Query 1/1: Action query time = 0.520 sec
+t=218: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=218: Selected seed 195 with value = 1.0000
+t: 218	 action: [ 1.578e-03  1.032e-02 -2.473e-04  1.271e-03 -1.447e-03 -1.270e-04 -1.000e+00]
+t: 219	 action: [ 3.332e-03  1.101e-02 -3.936e-03  2.488e-03 -1.192e-04  2.329e-04 -1.003e+00]
+t: 220	 action: [ 2.129e-03  1.186e-02 -2.127e-03  1.054e-03 -1.739e-03 -3.998e-04 -9.988e-01]
+t: 221	 action: [ 3.578e-03  1.338e-02 -1.715e-03  1.473e-03  2.283e-04 -3.719e-06 -1.002e+00]
+t: 222	 action: [ 2.448e-03  1.197e-02  8.235e-04  1.575e-03 -1.145e-03  9.603e-04 -9.980e-01]
+t: 223	 action: [ 2.457e-03  1.193e-02 -2.833e-03  2.420e-03 -3.177e-04  3.100e-04 -1.002e+00]
+t: 224	 action: [ 2.094e-03  1.191e-02 -3.851e-04  1.194e-03 -1.204e-03  7.809e-04 -9.986e-01]
+t: 225	 action: [ 1.953e-03  1.128e-02  9.058e-04  2.037e-03  5.199e-05  1.605e-04 -1.000e+00]
+t: 226	 action: [ 3.026e-03  1.136e-02 -9.000e-04  7.293e-04 -1.371e-03  2.484e-04 -9.982e-01]
+t: 227	 action: [ 3.798e-03  1.175e-02 -4.161e-03  2.142e-03 -7.586e-04 -2.446e-04 -1.002e+00]
+t: 228	 action: [ 2.347e-03  1.188e-02 -3.611e-04  3.174e-04 -1.190e-03 -2.335e-05 -9.990e-01]
+t: 229	 action: [ 3.996e-03  1.391e-02 -2.391e-04  1.781e-03 -2.489e-04 -4.326e-04 -1.003e+00]
+t: 230	 action: [ 2.418e-03  1.082e-02  1.385e-03  1.024e-03 -8.504e-04  8.458e-04 -9.967e-01]
+t: 231	 action: [ 3.337e-03  1.267e-02 -2.402e-03  2.170e-03 -3.525e-05  1.266e-04 -1.001e+00]
+t: 232	 action: [ 2.798e-03  1.267e-02 -1.025e-04  5.868e-04 -9.072e-04  4.372e-04 -9.987e-01]
+t: 233	 action: [ 3.390e-03  1.080e-02  6.366e-04  2.672e-03 -1.557e-04 -1.659e-04 -1.002e+00]
+[08-01 02:28:38|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.520 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=234: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 1.0000
+INFO:cosmos_policy.experiments.robot.robot_utils:t=234: Selected seed 195 with value = 1.0000
+Query 1/1: Action query time = 0.520 sec
+t=234: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=234: Selected seed 195 with value = 1.0000
+t: 234	 action: [ 1.810e-03  5.805e-03  3.353e-07  1.568e-03 -1.593e-03 -7.121e-04 -1.001e+00]
+t: 235	 action: [ 2.395e-03  7.873e-03 -3.746e-03  2.733e-03  3.975e-04 -3.544e-04 -1.003e+00]
+t: 236	 action: [ 2.188e-03  5.919e-03 -1.487e-03  1.614e-03 -1.921e-03 -5.945e-04 -9.993e-01]
+t: 237	 action: [ 3.039e-03  8.260e-03 -1.240e-03  2.321e-03  6.723e-04 -4.048e-04 -1.002e+00]
+t: 238	 action: [ 3.132e-03  8.438e-03  1.939e-03  1.856e-03 -8.869e-04  4.270e-04 -9.993e-01]
+t: 239	 action: [ 1.302e-03  8.538e-03 -2.448e-03  3.104e-03 -1.998e-05 -2.181e-04 -1.001e+00]
+t: 240	 action: [ 2.693e-03  7.112e-03  6.549e-05  1.511e-03 -1.377e-03  3.832e-04 -9.991e-01]
+t: 241	 action: [ 8.288e-04  7.293e-03  1.309e-03  2.674e-03  2.524e-04  4.002e-05 -1.001e+00]
+t: 242	 action: [ 2.315e-03  7.223e-03 -8.281e-04  1.067e-03 -1.179e-03  4.237e-05 -9.991e-01]
+t: 243	 action: [ 2.011e-03  7.617e-03 -3.778e-03  2.696e-03 -5.364e-04 -8.696e-04 -1.003e+00]
+t: 244	 action: [ 2.001e-03  6.520e-03 -3.629e-04  9.188e-04 -1.222e-03 -3.758e-04 -1.001e+00]
+t: 245	 action: [ 2.868e-03  8.681e-03  5.184e-04  2.491e-03  9.625e-05 -9.194e-04 -1.003e+00]
+t: 246	 action: [ 2.303e-03  6.408e-03  1.296e-03  1.745e-03 -8.778e-04  3.375e-04 -9.976e-01]
+t: 247	 action: [ 2.209e-03  9.257e-03 -1.381e-03  2.731e-03  5.427e-05 -1.967e-04 -1.001e+00]
+t: 248	 action: [ 3.355e-03  7.858e-03  7.622e-05  1.166e-03 -7.643e-04 -5.492e-05 -9.992e-01]
+t: 249	 action: [ 2.336e-03  7.832e-03  1.586e-03  3.467e-03  2.146e-05 -2.996e-04 -1.002e+00]
+[08-01 02:28:40|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.521 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=250: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 1.0000
+INFO:cosmos_policy.experiments.robot.robot_utils:t=250: Selected seed 195 with value = 1.0000
+Query 1/1: Action query time = 0.521 sec
+t=250: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=250: Selected seed 195 with value = 1.0000
+t: 250	 action: [ 2.201e-03  5.106e-03 -1.660e-04  1.344e-03 -1.759e-03 -9.357e-04 -1.001e+00]
+t: 251	 action: [ 1.589e-03  6.947e-03 -3.544e-03  2.780e-03  6.104e-04 -6.391e-04 -1.004e+00]
+t: 252	 action: [ 2.056e-03  5.114e-03 -1.423e-03  1.571e-03 -1.758e-03 -5.272e-04 -9.992e-01]
+t: 253	 action: [ 2.418e-03  6.712e-03 -3.598e-04  2.639e-03  9.561e-04 -8.107e-04 -1.003e+00]
+t: 254	 action: [ 2.209e-03  7.273e-03  1.385e-03  1.876e-03 -1.060e-03  1.074e-04 -9.989e-01]
+t: 255	 action: [ 6.091e-04  7.881e-03 -1.669e-03  3.183e-03  1.736e-04 -4.661e-04 -1.002e+00]
+t: 256	 action: [ 2.697e-03  5.755e-03  1.524e-04  1.705e-03 -1.570e-03 -2.045e-04 -9.985e-01]
+t: 257	 action: [ 4.830e-04  6.188e-03  1.792e-03  2.975e-03  4.634e-04 -4.816e-04 -1.001e+00]
+t: 258	 action: [ 2.136e-03  5.633e-03 -9.086e-04  9.958e-04 -1.270e-03 -2.484e-04 -9.993e-01]
+t: 259	 action: [ 1.650e-03  6.361e-03 -3.836e-03  3.080e-03 -9.191e-05 -1.028e-03 -1.002e+00]
+t: 260	 action: [ 1.668e-03  5.158e-03 -1.233e-04  9.837e-04 -1.307e-03 -4.525e-04 -1.001e+00]
+t: 261	 action: [ 1.380e-03  7.086e-03  5.950e-04  2.883e-03  2.526e-04 -1.112e-03 -1.003e+00]
+t: 262	 action: [ 1.914e-03  4.910e-03  1.043e-03  1.715e-03 -8.880e-04  1.199e-04 -9.982e-01]
+t: 263	 action: [ 1.348e-03  7.398e-03 -1.167e-03  3.395e-03  3.552e-04 -4.118e-04 -1.001e+00]
+t: 264	 action: [ 2.715e-03  6.987e-03  5.519e-04  1.371e-03 -7.146e-04 -4.102e-04 -9.992e-01]
+t: 265	 action: [ 1.738e-03  5.832e-03  1.657e-03  3.667e-03  2.351e-04 -5.774e-04 -1.001e+00]
+[08-01 02:28:41|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.522 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=266: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 1.0000
+INFO:cosmos_policy.experiments.robot.robot_utils:t=266: Selected seed 195 with value = 1.0000
+Query 1/1: Action query time = 0.522 sec
+t=266: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=266: Selected seed 195 with value = 1.0000
+t: 266	 action: [ 9.949e-04  3.500e-03 -1.513e-04  1.147e-03 -1.467e-03 -1.066e-03 -1.002e+00]
+t: 267	 action: [ 1.446e-03  5.545e-03 -3.267e-03  2.791e-03  7.825e-04 -7.977e-04 -1.003e+00]
+t: 268	 action: [ 1.699e-03  3.423e-03 -1.316e-03  1.432e-03 -1.567e-03 -9.557e-04 -1.000e+00]
+t: 269	 action: [ 1.680e-03  5.116e-03 -6.675e-04  2.759e-03  1.112e-03 -9.808e-04 -1.003e+00]
+t: 270	 action: [ 2.693e-03  6.308e-03  1.707e-03  1.914e-03 -4.710e-04 -1.972e-04 -9.997e-01]
+t: 271	 action: [-3.813e-04  5.930e-03 -1.662e-03  3.307e-03  6.987e-04 -2.900e-04 -1.002e+00]
+t: 272	 action: [ 2.618e-03  4.082e-03  2.059e-04  1.525e-03 -1.009e-03 -5.176e-04 -9.988e-01]
+t: 273	 action: [-6.865e-04  5.231e-03  2.397e-03  2.966e-03  7.104e-04 -6.270e-04 -1.000e+00]
+t: 274	 action: [ 1.230e-03  4.345e-03 -6.998e-04  7.211e-04 -9.288e-04 -1.778e-04 -9.995e-01]
+t: 275	 action: [ 1.006e-03  5.249e-03 -3.118e-03  3.071e-03  1.017e-04 -1.350e-03 -1.002e+00]
+t: 276	 action: [ 1.428e-03  3.966e-03 -1.201e-04  9.923e-04 -9.390e-04 -9.002e-04 -1.001e+00]
+t: 277	 action: [ 8.712e-04  6.581e-03  4.951e-04  3.078e-03  6.688e-04 -1.504e-03 -1.003e+00]
+t: 278	 action: [ 2.017e-03  3.867e-03  7.385e-04  1.732e-03 -3.966e-04 -6.149e-05 -9.980e-01]
+t: 279	 action: [ 3.955e-04  6.909e-03 -1.075e-03  3.239e-03  7.840e-04 -5.942e-04 -1.001e+00]
+t: 280	 action: [ 2.735e-03  5.780e-03  2.254e-04  1.206e-03 -8.445e-04 -6.314e-04 -9.998e-01]
+t: 281	 action: [ 1.148e-03  5.181e-03  1.964e-03  3.675e-03  6.711e-04 -5.576e-04 -1.002e+00]
+[08-01 02:28:42|INFO|cosmos_policy/_src/imaginaire/modules/res_sampler.py:210:fori_loop] fori_loop: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1: Action query time = 0.522 sec
+INFO:cosmos_policy.experiments.robot.robot_utils:t=282: Current base seed: 195
+INFO:cosmos_policy.experiments.robot.robot_utils:Query 1/1 (seed 195): Predicted value = 1.0000
+INFO:cosmos_policy.experiments.robot.robot_utils:t=282: Selected seed 195 with value = 1.0000
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=16, resizing from (896, 284) to (896, 288) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+INFO:cosmos_policy.experiments.robot.robot_utils:Success: False
+INFO:cosmos_policy.experiments.robot.robot_utils:# episodes completed so far: 1
+INFO:cosmos_policy.experiments.robot.robot_utils:# successes: 0 (0.0%)
+
+100%|██████████| 1/1 [00:26<00:00, 26.64s/it][A100%|██████████| 1/1 [00:26<00:00, 26.64s/it]
+INFO:cosmos_policy.experiments.robot.robot_utils:Current task success rate: 0.0
+INFO:cosmos_policy.experiments.robot.robot_utils:Current total success rate: 0.0
+100%|██████████| 1/1 [00:28<00:00, 28.60s/it]100%|██████████| 1/1 [00:28<00:00, 28.60s/it]
+INFO:cosmos_policy.experiments.robot.robot_utils:Final results:
+INFO:cosmos_policy.experiments.robot.robot_utils:Total episodes: 1
+INFO:cosmos_policy.experiments.robot.robot_utils:Total successes: 0
+INFO:cosmos_policy.experiments.robot.robot_utils:Overall success rate: 0.0000 (0.0%)
+Query 1/1: Action query time = 0.522 sec
+t=282: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=282: Selected seed 195 with value = 1.0000
+t: 282	 action: [-2.502e-04  3.350e-03 -1.699e-04  9.655e-04 -1.452e-03 -1.127e-03 -1.002e+00]
+t: 283	 action: [ 3.468e-04  4.893e-03 -2.908e-03  2.898e-03  7.024e-04 -1.156e-03 -1.004e+00]
+t: 284	 action: [ 7.321e-04  3.109e-03 -1.114e-03  1.295e-03 -1.371e-03 -1.097e-03 -9.993e-01]
+t: 285	 action: [ 1.412e-03  4.551e-03 -6.504e-05  2.721e-03  1.226e-03 -1.363e-03 -1.003e+00]
+t: 286	 action: [ 1.422e-03  5.623e-03  9.341e-04  1.788e-03 -5.032e-04 -4.812e-04 -1.000e+00]
+t: 287	 action: [-1.384e-03  5.745e-03 -1.497e-03  3.276e-03  6.899e-04 -4.821e-04 -1.002e+00]
+t: 288	 action: [ 1.464e-03  2.886e-03  2.446e-04  1.383e-03 -9.615e-04 -9.286e-04 -9.987e-01]
+t: 289	 action: [-1.564e-03  4.776e-03  2.528e-03  2.951e-03  8.898e-04 -8.919e-04 -1.001e+00]
+Saved rollout MP4 at path ./rollouts/2026_08_01/2026_08_01-02_28_04--episode=1--success=False--task=pick_up_the_alphabet_soup_and_place_it_i.mp4
+Saved rollout MP4 at path ./rollouts/2026_08_01/2026_08_01-02_28_04--with_future_img--episode=1--success=False--task=pick_up_the_alphabet_soup_and_place.mp4
+Success: False
+# episodes completed so far: 1
+# successes: 0 (0.0%)
+Current task success rate: 0.0
+Current total success rate: 0.0
+Final results:
+Total episodes: 1
+Total successes: 0
+Overall success rate: 0.0000 (0.0%)
+Exception ignored in: <function MjRenderContext.__del__ at 0x7368bdbdcb80>
+Traceback (most recent call last):
+  File "/workspace/.venv/lib/python3.10/site-packages/robosuite/utils/binding_utils.py", line 199, in __del__
+    self.gl_ctx.free()
+  File "/workspace/.venv/lib/python3.10/site-packages/robosuite/renderers/context/egl_context.py", line 150, in free
+    EGL.eglDestroyContext(EGL_DISPLAY, self._context)
+  File "/workspace/.venv/lib/python3.10/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: INFO:OpenGL.platform.ctypesloader:Failed to load library ( 'libGLU.so.0' ): libGLU.so.0: cannot open shared object file: No such file or directory
+EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglDestroyContext,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x736817e62240>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x736817e62e40>,
+	),
+	result = 0
+)
+Exception ignored in: <function EGLGLContext.__del__ at 0x7368bdbdc9d0>
+Traceback (most recent call last):
+  File "/workspace/.venv/lib/python3.10/site-packages/robosuite/renderers/context/egl_context.py", line 155, in __del__
+    self.free()
+  File "/workspace/.venv/lib/python3.10/site-packages/robosuite/renderers/context/egl_context.py", line 150, in free
+    EGL.eglDestroyContext(EGL_DISPLAY, self._context)
+  File "/workspace/.venv/lib/python3.10/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglDestroyContext,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x736817e62240>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x736817e62e40>,
+	),
+	result = 0
+)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

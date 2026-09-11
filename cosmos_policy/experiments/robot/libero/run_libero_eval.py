@@ -111,6 +111,7 @@ import logging
 import os
 import time
 import traceback
+import types
 from collections import deque
 from dataclasses import dataclass
 from enum import Enum
@@ -360,7 +361,9 @@ def run_episode(
     if initial_state is not None:
         obs = env.set_init_state(initial_state)
     else:
-        obs = env.get_observation()
+        # No initial state given (e.g. an unregistered CUSTOM_BDDL_FILE probe with no pruned-init
+        # file): use whatever valid placement env.reset() already sampled from the bddl regions.
+        obs = env.env._get_observations()
 
     # Initialize action queue
     if cfg.num_open_loop_steps != cfg.chunk_size:
@@ -660,14 +663,38 @@ def run_task(
     log_file=None,
 ):
     """Run evaluation for a single task."""
-    # Get task
-    task = task_suite.get_task(task_id)
+    custom_bddl_file = os.environ.get("CUSTOM_BDDL_FILE")
+    if custom_bddl_file:
+        # CUSTOM_BDDL_FILE lets us point at an arbitrary bddl file that isn't registered in a
+        # LIBERO benchmark task suite (e.g. a hand-built probe scene). We skip the task suite's
+        # task lookup and pruned-init-state loading, since neither applies to an unregistered task.
+        # `language` is a placeholder; CUSTOM_BDDL_FILE runs are expected to also set
+        # OVERRIDE_TASK_DESC below, which overwrites task_description right after this.
+        task = types.SimpleNamespace(problem_folder="", bddl_file=custom_bddl_file, language="")
+        initial_states, all_initial_states = None, None
 
-    # Get initial states
-    initial_states, all_initial_states = load_initial_states(cfg, task_suite, task_id, log_file)
+        # CUSTOM_OBJECTS_MODULE lets a custom bddl file reference object categories that aren't
+        # part of LIBERO's built-in registry (e.g. hand-authored lab equipment). Importing the
+        # module triggers its `@register_object` decorators before the bddl gets parsed.
+        custom_objects_module = os.environ.get("CUSTOM_OBJECTS_MODULE")
+        if custom_objects_module:
+            import importlib.util
+
+            spec = importlib.util.spec_from_file_location("custom_objects_module", custom_objects_module)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+    else:
+        # Get task
+        task = task_suite.get_task(task_id)
+
+        # Get initial states
+        initial_states, all_initial_states = load_initial_states(cfg, task_suite, task_id, log_file)
 
     # Initialize environment and get task description
     env, task_description = get_libero_env(task, cfg.model_family, resolution=cfg.env_img_res)
+    if os.environ.get("OVERRIDE_TASK_DESC"):
+        log_message(f"[TEST] Real task: '{task_description}' -> Feeding model: '{os.environ['OVERRIDE_TASK_DESC']}'", log_file)
+        task_description = os.environ["OVERRIDE_TASK_DESC"]
 
     # Start episodes
     task_episodes, task_successes = 0, 0
@@ -675,7 +702,11 @@ def run_task(
         log_message(f"\nTask: {task_description}", log_file)
 
         # Handle initial state
-        if cfg.initial_states_path == "DEFAULT":
+        if custom_bddl_file:
+            # No pruned-init file exists for an unregistered custom task; let env.reset() sample
+            # a fresh valid placement from the bddl file's own region definitions instead.
+            initial_state = None
+        elif cfg.initial_states_path == "DEFAULT":
             # Use default initial state
             initial_state = initial_states[episode_idx]
         else:
@@ -892,6 +923,11 @@ def eval_libero(cfg: PolicyEvalConfig) -> float:
     benchmark_dict = benchmark.get_benchmark_dict()
     task_suite = benchmark_dict[cfg.task_suite_name]()
     num_tasks = task_suite.n_tasks
+    if os.environ.get("CUSTOM_BDDL_FILE"):
+        # A CUSTOM_BDDL_FILE probe replaces the whole suite with a single unregistered task; the
+        # task_suite above is only constructed to satisfy cfg.task_suite_name-keyed lookups
+        # (e.g. TASK_MAX_STEPS, unnorm_key) elsewhere in this script.
+        num_tasks = 1
 
     log_message(f"Task suite: {cfg.task_suite_name}", log_file)
     log_message(f"Number of tasks: {num_tasks}", log_file)

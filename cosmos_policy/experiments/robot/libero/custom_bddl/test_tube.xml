@@ -1,0 +1,22 @@
+<mujoco model="test_tube">
+  <!-- Narrow, tall cylinder approximating a glass test tube. -->
+  <asset>
+    <material name="test_tube_glass" rgba="0.80 0.90 0.92 0.30" specular="0.9" shininess="0.9" reflectance="0.3" />
+  </asset>
+  <worldbody>
+    <body>
+      <body name="object" pos="0 0 0">
+        <geom name="test_tube_visual" type="cylinder" size="0.008 0.060" pos="0 0 0" material="test_tube_glass"
+          density="250" friction="0.95 0.3 0.1" solimp="0.998 0.998 0.001" solref="0.001 1"
+          group="1" contype="0" conaffinity="0" />
+        <geom name="test_tube_collision" type="cylinder" size="0.008 0.060" pos="0 0 0"
+          density="250" friction="0.95 0.3 0.1" solimp="0.998 0.998 0.001" solref="0.001 1"
+          group="0" rgba="0.8 0.8 0.8 0.3" />
+        <site type="box" pos="0 0 0.020" quat="0 0 0 1" size="0.005 0.005 0.035" group="0" rgba="0.8 0 0 0" name="contain_region" />
+      </body>
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 -0.060" name="bottom_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 0.060" name="top_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0.008 0.008 0" name="horizontal_radius_site" />
+    </body>
+  </worldbody>
+</mujoco>

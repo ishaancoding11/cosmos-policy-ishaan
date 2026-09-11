@@ -1,0 +1,91 @@
+Eval config: PolicyEvalConfig(suite='libero', model_family='cosmos', config='cosmos_predict2_2b_480p_libero__inference_only', ckpt_path='nvidia/Cosmos-Policy-LIBERO-Predict2-2B', planning_model_config_name='', planning_model_ckpt_path='', config_file='cosmos_policy/config/config.py', use_third_person_image=True, num_third_person_images=1, use_wrist_image=True, num_wrist_images=1, use_proprio=True, flip_images=True, use_variance_scale=False, use_jpeg_compression=True, ar_future_prediction=False, ar_value_prediction=False, ar_qvalue_prediction=False, num_denoising_steps_action=5, num_denoising_steps_future_state=1, num_denoising_steps_value=1, unnormalize_actions=True, normalize_proprio=True, dataset_stats_path='nvidia/Cosmos-Policy-LIBERO-Predict2-2B/libero_dataset_statistics.json', t5_text_embeddings_path='nvidia/Cosmos-Policy-LIBERO-Predict2-2B/libero_t5_embeddings.pkl', trained_with_image_aug=True, chunk_size=16, num_open_loop_steps=16, deterministic=True, deterministic_reset=True, deterministic_reset_seed=42, use_ensemble_future_state_predictions=False, num_future_state_predictions_in_ensemble=3, future_state_ensemble_aggregation_scheme='average', use_ensemble_value_predictions=False, num_value_predictions_in_ensemble=5, value_ensemble_aggregation_scheme='average', search_depth=1, mask_current_state_action_for_value_prediction=False, mask_future_state_for_qvalue_prediction=False, num_queries_best_of_n=1, use_parallel_inference=False, available_gpus='0,1,2,3,4,5,6,7', parallel_timeout=15, task_suite_name='libero_object', num_trials_per_task=1, initial_states_path='DEFAULT', env_img_res=256, local_log_dir='cosmos_policy/experiments/robot/libero/logs/', run_id_note='custom_probe_alphabet_soup', use_wandb=False, wandb_entity='YOUR_ENTITY', wandb_project='YOUR_PROJECT', seed=195, randomize_seed=False, data_collection=False, jpeg_compress=True)
+Using serial inference (parallel inference disabled)
+Task suite: libero_object
+Number of tasks: 1
+[TEST] Real task: '' -> Feeding model: 'pick up the alphabet soup and place it in the basket'
+
+Task: pick up the alphabet soup and place it in the basket
+Starting episode 1...
+Query 1/1: Action query time = 1.103 sec
+t=10: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2396
+t=10: Selected seed 195 with value = 0.2396
+Query 1/1: Action query time = 0.520 sec
+t=26: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3077
+t=26: Selected seed 195 with value = 0.3077
+Query 1/1: Action query time = 0.530 sec
+t=42: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3572
+t=42: Selected seed 195 with value = 0.3572
+Query 1/1: Action query time = 0.523 sec
+t=58: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4259
+t=58: Selected seed 195 with value = 0.4259
+Query 1/1: Action query time = 0.519 sec
+t=74: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3474
+t=74: Selected seed 195 with value = 0.3474
+Query 1/1: Action query time = 0.523 sec
+t=90: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3911
+t=90: Selected seed 195 with value = 0.3911
+Query 1/1: Action query time = 0.518 sec
+t=106: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4726
+t=106: Selected seed 195 with value = 0.4726
+Query 1/1: Action query time = 0.528 sec
+t=122: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.5497
+t=122: Selected seed 195 with value = 0.5497
+Query 1/1: Action query time = 0.524 sec
+t=138: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.6519
+t=138: Selected seed 195 with value = 0.6519
+Query 1/1: Action query time = 0.521 sec
+t=154: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.7670
+t=154: Selected seed 195 with value = 0.7670
+Query 1/1: Action query time = 0.520 sec
+t=170: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.9256
+t=170: Selected seed 195 with value = 0.9256
+Query 1/1: Action query time = 0.518 sec
+t=186: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=186: Selected seed 195 with value = 1.0000
+Query 1/1: Action query time = 0.522 sec
+t=202: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=202: Selected seed 195 with value = 1.0000
+Query 1/1: Action query time = 0.520 sec
+t=218: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=218: Selected seed 195 with value = 1.0000
+Query 1/1: Action query time = 0.520 sec
+t=234: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=234: Selected seed 195 with value = 1.0000
+Query 1/1: Action query time = 0.521 sec
+t=250: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=250: Selected seed 195 with value = 1.0000
+Query 1/1: Action query time = 0.522 sec
+t=266: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=266: Selected seed 195 with value = 1.0000
+Query 1/1: Action query time = 0.522 sec
+t=282: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=282: Selected seed 195 with value = 1.0000
+Saved rollout MP4 at path ./rollouts/2026_08_01/2026_08_01-02_28_04--episode=1--success=False--task=pick_up_the_alphabet_soup_and_place_it_i.mp4
+Saved rollout MP4 at path ./rollouts/2026_08_01/2026_08_01-02_28_04--with_future_img--episode=1--success=False--task=pick_up_the_alphabet_soup_and_place.mp4
+Success: False
+# episodes completed so far: 1
+# successes: 0 (0.0%)
+Current task success rate: 0.0
+Current total success rate: 0.0
+Final results:
+Total episodes: 1
+Total successes: 0
+Overall success rate: 0.0000 (0.0%)

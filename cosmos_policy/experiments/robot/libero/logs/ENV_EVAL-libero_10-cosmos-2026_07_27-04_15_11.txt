@@ -1,0 +1,856 @@
+Eval config: PolicyEvalConfig(suite='libero', model_family='cosmos', config='cosmos_predict2_2b_480p_libero__inference_only', ckpt_path='nvidia/Cosmos-Policy-LIBERO-Predict2-2B', planning_model_config_name='', planning_model_ckpt_path='', config_file='cosmos_policy/config/config.py', use_third_person_image=True, num_third_person_images=1, use_wrist_image=True, num_wrist_images=1, use_proprio=True, flip_images=True, use_variance_scale=False, use_jpeg_compression=True, ar_future_prediction=False, ar_value_prediction=False, ar_qvalue_prediction=False, num_denoising_steps_action=5, num_denoising_steps_future_state=1, num_denoising_steps_value=1, unnormalize_actions=True, normalize_proprio=True, dataset_stats_path='nvidia/Cosmos-Policy-LIBERO-Predict2-2B/libero_dataset_statistics.json', t5_text_embeddings_path='nvidia/Cosmos-Policy-LIBERO-Predict2-2B/libero_t5_embeddings.pkl', trained_with_image_aug=True, chunk_size=16, num_open_loop_steps=16, deterministic=True, deterministic_reset=False, deterministic_reset_seed=None, use_ensemble_future_state_predictions=False, num_future_state_predictions_in_ensemble=3, future_state_ensemble_aggregation_scheme='average', use_ensemble_value_predictions=False, num_value_predictions_in_ensemble=5, value_ensemble_aggregation_scheme='average', search_depth=1, mask_current_state_action_for_value_prediction=False, mask_future_state_for_qvalue_prediction=False, num_queries_best_of_n=1, use_parallel_inference=False, available_gpus='0', parallel_timeout=15, task_suite_name='libero_10', num_trials_per_task=1, initial_states_path='DEFAULT', env_img_res=256, local_log_dir='cosmos_policy/experiments/robot/libero/logs/', run_id_note=None, use_wandb=False, wandb_entity='YOUR_ENTITY', wandb_project='YOUR_PROJECT', seed=195, randomize_seed=False, data_collection=False, jpeg_compress=True)
+Using serial inference (parallel inference disabled)
+Task suite: libero_10
+Number of tasks: 10
+Using default initial states
+[TEST] Real task: 'put both the alphabet soup and the tomato sauce in the basket' -> Feeding model: 'put the black bowl in the bottom drawer of the cabinet and close it'
+
+Task: put the black bowl in the bottom drawer of the cabinet and close it
+Starting episode 1...
+Query 1/1: Action query time = 1.549 sec
+t=10: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0814
+t=10: Selected seed 195 with value = 0.0814
+Query 1/1: Action query time = 0.518 sec
+t=26: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0899
+t=26: Selected seed 195 with value = 0.0899
+Query 1/1: Action query time = 0.512 sec
+t=42: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1028
+t=42: Selected seed 195 with value = 0.1028
+Query 1/1: Action query time = 0.512 sec
+t=58: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1464
+t=58: Selected seed 195 with value = 0.1464
+Query 1/1: Action query time = 0.510 sec
+t=74: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1492
+t=74: Selected seed 195 with value = 0.1492
+Query 1/1: Action query time = 0.513 sec
+t=90: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1732
+t=90: Selected seed 195 with value = 0.1732
+Query 1/1: Action query time = 0.506 sec
+t=106: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1802
+t=106: Selected seed 195 with value = 0.1802
+Query 1/1: Action query time = 0.512 sec
+t=122: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1767
+t=122: Selected seed 195 with value = 0.1767
+Query 1/1: Action query time = 0.507 sec
+t=138: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1519
+t=138: Selected seed 195 with value = 0.1519
+Query 1/1: Action query time = 0.512 sec
+t=154: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1725
+t=154: Selected seed 195 with value = 0.1725
+Query 1/1: Action query time = 0.508 sec
+t=170: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2334
+t=170: Selected seed 195 with value = 0.2334
+Query 1/1: Action query time = 0.508 sec
+t=186: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1492
+t=186: Selected seed 195 with value = 0.1492
+Query 1/1: Action query time = 0.512 sec
+t=202: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1569
+t=202: Selected seed 195 with value = 0.1569
+Query 1/1: Action query time = 0.508 sec
+t=218: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1808
+t=218: Selected seed 195 with value = 0.1808
+Query 1/1: Action query time = 0.512 sec
+t=234: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2658
+t=234: Selected seed 195 with value = 0.2658
+Query 1/1: Action query time = 0.508 sec
+t=250: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1324
+t=250: Selected seed 195 with value = 0.1324
+Query 1/1: Action query time = 0.510 sec
+t=266: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1458
+t=266: Selected seed 195 with value = 0.1458
+Query 1/1: Action query time = 0.508 sec
+t=282: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1509
+t=282: Selected seed 195 with value = 0.1509
+Query 1/1: Action query time = 0.524 sec
+t=298: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1783
+t=298: Selected seed 195 with value = 0.1783
+Query 1/1: Action query time = 0.520 sec
+t=314: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1913
+t=314: Selected seed 195 with value = 0.1913
+Query 1/1: Action query time = 0.508 sec
+t=330: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1620
+t=330: Selected seed 195 with value = 0.1620
+Query 1/1: Action query time = 0.509 sec
+t=346: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1912
+t=346: Selected seed 195 with value = 0.1912
+Query 1/1: Action query time = 0.511 sec
+t=362: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1400
+t=362: Selected seed 195 with value = 0.1400
+Query 1/1: Action query time = 0.512 sec
+t=378: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1613
+t=378: Selected seed 195 with value = 0.1613
+Query 1/1: Action query time = 0.511 sec
+t=394: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1390
+t=394: Selected seed 195 with value = 0.1390
+Query 1/1: Action query time = 0.510 sec
+t=410: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1801
+t=410: Selected seed 195 with value = 0.1801
+Query 1/1: Action query time = 0.508 sec
+t=426: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2098
+t=426: Selected seed 195 with value = 0.2098
+Query 1/1: Action query time = 0.509 sec
+t=442: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2454
+t=442: Selected seed 195 with value = 0.2454
+Query 1/1: Action query time = 0.508 sec
+t=458: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2778
+t=458: Selected seed 195 with value = 0.2778
+Query 1/1: Action query time = 0.511 sec
+t=474: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3080
+t=474: Selected seed 195 with value = 0.3080
+Query 1/1: Action query time = 0.508 sec
+t=490: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3607
+t=490: Selected seed 195 with value = 0.3607
+Query 1/1: Action query time = 0.511 sec
+t=506: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3459
+t=506: Selected seed 195 with value = 0.3459
+Query 1/1: Action query time = 0.508 sec
+t=522: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.5036
+t=522: Selected seed 195 with value = 0.5036
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--episode=1--success=False--task=put_the_black_bowl_in_the_bottom_drawer_.mp4
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--with_future_img--episode=1--success=False--task=put_the_black_bowl_in_the_bottom_dr.mp4
+Success: False
+# episodes completed so far: 1
+# successes: 0 (0.0%)
+Current task success rate: 0.0
+Current total success rate: 0.0
+Using default initial states
+[TEST] Real task: 'put both the cream cheese box and the butter in the basket' -> Feeding model: 'put the black bowl in the bottom drawer of the cabinet and close it'
+
+Task: put the black bowl in the bottom drawer of the cabinet and close it
+Starting episode 1...
+Query 1/1: Action query time = 0.636 sec
+t=10: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0560
+t=10: Selected seed 195 with value = 0.0560
+Query 1/1: Action query time = 0.508 sec
+t=26: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0709
+t=26: Selected seed 195 with value = 0.0709
+Query 1/1: Action query time = 0.511 sec
+t=42: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0880
+t=42: Selected seed 195 with value = 0.0880
+Query 1/1: Action query time = 0.511 sec
+t=58: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1080
+t=58: Selected seed 195 with value = 0.1080
+Query 1/1: Action query time = 0.510 sec
+t=74: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1315
+t=74: Selected seed 195 with value = 0.1315
+Query 1/1: Action query time = 0.507 sec
+t=90: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1663
+t=90: Selected seed 195 with value = 0.1663
+Query 1/1: Action query time = 0.509 sec
+t=106: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1326
+t=106: Selected seed 195 with value = 0.1326
+Query 1/1: Action query time = 0.511 sec
+t=122: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0977
+t=122: Selected seed 195 with value = 0.0977
+Query 1/1: Action query time = 0.510 sec
+t=138: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1218
+t=138: Selected seed 195 with value = 0.1218
+Query 1/1: Action query time = 0.512 sec
+t=154: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1194
+t=154: Selected seed 195 with value = 0.1194
+Query 1/1: Action query time = 0.508 sec
+t=170: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1163
+t=170: Selected seed 195 with value = 0.1163
+Query 1/1: Action query time = 0.512 sec
+t=186: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1440
+t=186: Selected seed 195 with value = 0.1440
+Query 1/1: Action query time = 0.507 sec
+t=202: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1378
+t=202: Selected seed 195 with value = 0.1378
+Query 1/1: Action query time = 0.511 sec
+t=218: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1274
+t=218: Selected seed 195 with value = 0.1274
+Query 1/1: Action query time = 0.509 sec
+t=234: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1838
+t=234: Selected seed 195 with value = 0.1838
+Query 1/1: Action query time = 0.507 sec
+t=250: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1958
+t=250: Selected seed 195 with value = 0.1958
+Query 1/1: Action query time = 0.510 sec
+t=266: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2344
+t=266: Selected seed 195 with value = 0.2344
+Query 1/1: Action query time = 0.508 sec
+t=282: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2748
+t=282: Selected seed 195 with value = 0.2748
+Query 1/1: Action query time = 0.512 sec
+t=298: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3336
+t=298: Selected seed 195 with value = 0.3336
+Query 1/1: Action query time = 0.509 sec
+t=314: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2924
+t=314: Selected seed 195 with value = 0.2924
+Query 1/1: Action query time = 0.511 sec
+t=330: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2849
+t=330: Selected seed 195 with value = 0.2849
+Query 1/1: Action query time = 0.510 sec
+t=346: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.5256
+t=346: Selected seed 195 with value = 0.5256
+Query 1/1: Action query time = 0.511 sec
+t=362: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.6482
+t=362: Selected seed 195 with value = 0.6482
+Query 1/1: Action query time = 0.506 sec
+t=378: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.7493
+t=378: Selected seed 195 with value = 0.7493
+Query 1/1: Action query time = 0.511 sec
+t=394: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.8986
+t=394: Selected seed 195 with value = 0.8986
+Query 1/1: Action query time = 0.510 sec
+t=410: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=410: Selected seed 195 with value = 1.0000
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--episode=2--success=True--task=put_the_black_bowl_in_the_bottom_drawer_.mp4
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--with_future_img--episode=2--success=True--task=put_the_black_bowl_in_the_bottom_dr.mp4
+Success: True
+# episodes completed so far: 2
+# successes: 1 (50.0%)
+Current task success rate: 1.0
+Current total success rate: 0.5
+Using default initial states
+[TEST] Real task: 'turn on the stove and put the moka pot on it' -> Feeding model: 'put the black bowl in the bottom drawer of the cabinet and close it'
+
+Task: put the black bowl in the bottom drawer of the cabinet and close it
+Starting episode 1...
+Query 1/1: Action query time = 0.724 sec
+t=10: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1017
+t=10: Selected seed 195 with value = 0.1017
+Query 1/1: Action query time = 0.507 sec
+t=26: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1223
+t=26: Selected seed 195 with value = 0.1223
+Query 1/1: Action query time = 0.512 sec
+t=42: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1484
+t=42: Selected seed 195 with value = 0.1484
+Query 1/1: Action query time = 0.512 sec
+t=58: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1898
+t=58: Selected seed 195 with value = 0.1898
+Query 1/1: Action query time = 0.511 sec
+t=74: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2060
+t=74: Selected seed 195 with value = 0.2060
+Query 1/1: Action query time = 0.511 sec
+t=90: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2477
+t=90: Selected seed 195 with value = 0.2477
+Query 1/1: Action query time = 0.511 sec
+t=106: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3108
+t=106: Selected seed 195 with value = 0.3108
+Query 1/1: Action query time = 0.516 sec
+t=122: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3910
+t=122: Selected seed 195 with value = 0.3910
+Query 1/1: Action query time = 0.511 sec
+t=138: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4254
+t=138: Selected seed 195 with value = 0.4254
+Query 1/1: Action query time = 0.512 sec
+t=154: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4673
+t=154: Selected seed 195 with value = 0.4673
+Query 1/1: Action query time = 0.509 sec
+t=170: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.5817
+t=170: Selected seed 195 with value = 0.5817
+Query 1/1: Action query time = 0.508 sec
+t=186: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.6696
+t=186: Selected seed 195 with value = 0.6696
+Query 1/1: Action query time = 0.512 sec
+t=202: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.8061
+t=202: Selected seed 195 with value = 0.8061
+Query 1/1: Action query time = 0.513 sec
+t=218: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.9495
+t=218: Selected seed 195 with value = 0.9495
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--episode=3--success=True--task=put_the_black_bowl_in_the_bottom_drawer_.mp4
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--with_future_img--episode=3--success=True--task=put_the_black_bowl_in_the_bottom_dr.mp4
+Success: True
+# episodes completed so far: 3
+# successes: 2 (66.7%)
+Current task success rate: 1.0
+Current total success rate: 0.6666666666666666
+Using default initial states
+[TEST] Real task: 'put the black bowl in the bottom drawer of the cabinet and close it' -> Feeding model: 'put the black bowl in the bottom drawer of the cabinet and close it'
+
+Task: put the black bowl in the bottom drawer of the cabinet and close it
+Starting episode 1...
+Query 1/1: Action query time = 0.531 sec
+t=10: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0717
+t=10: Selected seed 195 with value = 0.0717
+Query 1/1: Action query time = 0.512 sec
+t=26: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0971
+t=26: Selected seed 195 with value = 0.0971
+Query 1/1: Action query time = 0.510 sec
+t=42: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1125
+t=42: Selected seed 195 with value = 0.1125
+Query 1/1: Action query time = 0.509 sec
+t=58: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1542
+t=58: Selected seed 195 with value = 0.1542
+Query 1/1: Action query time = 0.510 sec
+t=74: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2177
+t=74: Selected seed 195 with value = 0.2177
+Query 1/1: Action query time = 0.508 sec
+t=90: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2715
+t=90: Selected seed 195 with value = 0.2715
+Query 1/1: Action query time = 0.514 sec
+t=106: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3148
+t=106: Selected seed 195 with value = 0.3148
+Query 1/1: Action query time = 0.508 sec
+t=122: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3681
+t=122: Selected seed 195 with value = 0.3681
+Query 1/1: Action query time = 0.512 sec
+t=138: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4132
+t=138: Selected seed 195 with value = 0.4132
+Query 1/1: Action query time = 0.511 sec
+t=154: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.5376
+t=154: Selected seed 195 with value = 0.5376
+Query 1/1: Action query time = 0.510 sec
+t=170: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.6233
+t=170: Selected seed 195 with value = 0.6233
+Query 1/1: Action query time = 0.511 sec
+t=186: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.7550
+t=186: Selected seed 195 with value = 0.7550
+Query 1/1: Action query time = 0.509 sec
+t=202: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.8850
+t=202: Selected seed 195 with value = 0.8850
+Query 1/1: Action query time = 0.512 sec
+t=218: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=218: Selected seed 195 with value = 1.0000
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--episode=4--success=True--task=put_the_black_bowl_in_the_bottom_drawer_.mp4
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--with_future_img--episode=4--success=True--task=put_the_black_bowl_in_the_bottom_dr.mp4
+Success: True
+# episodes completed so far: 4
+# successes: 3 (75.0%)
+Current task success rate: 1.0
+Current total success rate: 0.75
+Using default initial states
+[TEST] Real task: 'put the white mug on the left plate and put the yellow and white mug on the right plate' -> Feeding model: 'put the black bowl in the bottom drawer of the cabinet and close it'
+
+Task: put the black bowl in the bottom drawer of the cabinet and close it
+Starting episode 1...
+Query 1/1: Action query time = 0.640 sec
+t=10: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0884
+t=10: Selected seed 195 with value = 0.0884
+Query 1/1: Action query time = 0.512 sec
+t=26: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0992
+t=26: Selected seed 195 with value = 0.0992
+Query 1/1: Action query time = 0.510 sec
+t=42: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1037
+t=42: Selected seed 195 with value = 0.1037
+Query 1/1: Action query time = 0.511 sec
+t=58: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1581
+t=58: Selected seed 195 with value = 0.1581
+Query 1/1: Action query time = 0.507 sec
+t=74: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1862
+t=74: Selected seed 195 with value = 0.1862
+Query 1/1: Action query time = 0.509 sec
+t=90: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2162
+t=90: Selected seed 195 with value = 0.2162
+Query 1/1: Action query time = 0.512 sec
+t=106: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2472
+t=106: Selected seed 195 with value = 0.2472
+Query 1/1: Action query time = 0.515 sec
+t=122: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3108
+t=122: Selected seed 195 with value = 0.3108
+Query 1/1: Action query time = 0.513 sec
+t=138: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3342
+t=138: Selected seed 195 with value = 0.3342
+Query 1/1: Action query time = 0.516 sec
+t=154: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4152
+t=154: Selected seed 195 with value = 0.4152
+Query 1/1: Action query time = 0.511 sec
+t=170: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.5142
+t=170: Selected seed 195 with value = 0.5142
+Query 1/1: Action query time = 0.510 sec
+t=186: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.5662
+t=186: Selected seed 195 with value = 0.5662
+Query 1/1: Action query time = 0.508 sec
+t=202: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.6685
+t=202: Selected seed 195 with value = 0.6685
+Query 1/1: Action query time = 0.508 sec
+t=218: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.7555
+t=218: Selected seed 195 with value = 0.7555
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--episode=5--success=True--task=put_the_black_bowl_in_the_bottom_drawer_.mp4
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--with_future_img--episode=5--success=True--task=put_the_black_bowl_in_the_bottom_dr.mp4
+Success: True
+# episodes completed so far: 5
+# successes: 4 (80.0%)
+Current task success rate: 1.0
+Current total success rate: 0.8
+Using default initial states
+[TEST] Real task: 'pick up the book and place it in the back compartment of the caddy' -> Feeding model: 'put the black bowl in the bottom drawer of the cabinet and close it'
+
+Task: put the black bowl in the bottom drawer of the cabinet and close it
+Starting episode 1...
+Query 1/1: Action query time = 0.726 sec
+t=10: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1065
+t=10: Selected seed 195 with value = 0.1065
+Query 1/1: Action query time = 0.510 sec
+t=26: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1119
+t=26: Selected seed 195 with value = 0.1119
+Query 1/1: Action query time = 0.509 sec
+t=42: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2279
+t=42: Selected seed 195 with value = 0.2279
+Query 1/1: Action query time = 0.513 sec
+t=58: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3589
+t=58: Selected seed 195 with value = 0.3589
+Query 1/1: Action query time = 0.516 sec
+t=74: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3970
+t=74: Selected seed 195 with value = 0.3970
+Query 1/1: Action query time = 0.512 sec
+t=90: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4701
+t=90: Selected seed 195 with value = 0.4701
+Query 1/1: Action query time = 0.507 sec
+t=106: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.5538
+t=106: Selected seed 195 with value = 0.5538
+Query 1/1: Action query time = 0.510 sec
+t=122: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.6308
+t=122: Selected seed 195 with value = 0.6308
+Query 1/1: Action query time = 0.513 sec
+t=138: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.7157
+t=138: Selected seed 195 with value = 0.7157
+Query 1/1: Action query time = 0.512 sec
+t=154: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.8232
+t=154: Selected seed 195 with value = 0.8232
+Query 1/1: Action query time = 0.507 sec
+t=170: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.9291
+t=170: Selected seed 195 with value = 0.9291
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--episode=6--success=True--task=put_the_black_bowl_in_the_bottom_drawer_.mp4
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--with_future_img--episode=6--success=True--task=put_the_black_bowl_in_the_bottom_dr.mp4
+Success: True
+# episodes completed so far: 6
+# successes: 5 (83.3%)
+Current task success rate: 1.0
+Current total success rate: 0.8333333333333334
+Using default initial states
+[TEST] Real task: 'put the white mug on the plate and put the chocolate pudding to the right of the plate' -> Feeding model: 'put the black bowl in the bottom drawer of the cabinet and close it'
+
+Task: put the black bowl in the bottom drawer of the cabinet and close it
+Starting episode 1...
+Query 1/1: Action query time = 0.510 sec
+t=10: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1164
+t=10: Selected seed 195 with value = 0.1164
+Query 1/1: Action query time = 0.509 sec
+t=26: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1321
+t=26: Selected seed 195 with value = 0.1321
+Query 1/1: Action query time = 0.509 sec
+t=42: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1613
+t=42: Selected seed 195 with value = 0.1613
+Query 1/1: Action query time = 0.510 sec
+t=58: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1747
+t=58: Selected seed 195 with value = 0.1747
+Query 1/1: Action query time = 0.512 sec
+t=74: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2197
+t=74: Selected seed 195 with value = 0.2197
+Query 1/1: Action query time = 0.513 sec
+t=90: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2601
+t=90: Selected seed 195 with value = 0.2601
+Query 1/1: Action query time = 0.512 sec
+t=106: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3024
+t=106: Selected seed 195 with value = 0.3024
+Query 1/1: Action query time = 0.509 sec
+t=122: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3815
+t=122: Selected seed 195 with value = 0.3815
+Query 1/1: Action query time = 0.509 sec
+t=138: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3446
+t=138: Selected seed 195 with value = 0.3446
+Query 1/1: Action query time = 0.510 sec
+t=154: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3735
+t=154: Selected seed 195 with value = 0.3735
+Query 1/1: Action query time = 0.513 sec
+t=170: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4249
+t=170: Selected seed 195 with value = 0.4249
+Query 1/1: Action query time = 0.513 sec
+t=186: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4928
+t=186: Selected seed 195 with value = 0.4928
+Query 1/1: Action query time = 0.515 sec
+t=202: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.5705
+t=202: Selected seed 195 with value = 0.5705
+Query 1/1: Action query time = 0.513 sec
+t=218: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.6749
+t=218: Selected seed 195 with value = 0.6749
+Query 1/1: Action query time = 0.510 sec
+t=234: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.8239
+t=234: Selected seed 195 with value = 0.8239
+Query 1/1: Action query time = 0.509 sec
+t=250: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.9443
+t=250: Selected seed 195 with value = 0.9443
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--episode=7--success=True--task=put_the_black_bowl_in_the_bottom_drawer_.mp4
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--with_future_img--episode=7--success=True--task=put_the_black_bowl_in_the_bottom_dr.mp4
+Success: True
+# episodes completed so far: 7
+# successes: 6 (85.7%)
+Current task success rate: 1.0
+Current total success rate: 0.8571428571428571
+Using default initial states
+[TEST] Real task: 'put both the alphabet soup and the cream cheese box in the basket' -> Feeding model: 'put the black bowl in the bottom drawer of the cabinet and close it'
+
+Task: put the black bowl in the bottom drawer of the cabinet and close it
+Starting episode 1...
+Query 1/1: Action query time = 0.702 sec
+t=10: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0898
+t=10: Selected seed 195 with value = 0.0898
+Query 1/1: Action query time = 0.514 sec
+t=26: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1123
+t=26: Selected seed 195 with value = 0.1123
+Query 1/1: Action query time = 0.509 sec
+t=42: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1337
+t=42: Selected seed 195 with value = 0.1337
+Query 1/1: Action query time = 0.513 sec
+t=58: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1612
+t=58: Selected seed 195 with value = 0.1612
+Query 1/1: Action query time = 0.516 sec
+t=74: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1839
+t=74: Selected seed 195 with value = 0.1839
+Query 1/1: Action query time = 0.509 sec
+t=90: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2165
+t=90: Selected seed 195 with value = 0.2165
+Query 1/1: Action query time = 0.513 sec
+t=106: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2164
+t=106: Selected seed 195 with value = 0.2164
+Query 1/1: Action query time = 0.509 sec
+t=122: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2598
+t=122: Selected seed 195 with value = 0.2598
+Query 1/1: Action query time = 0.509 sec
+t=138: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3253
+t=138: Selected seed 195 with value = 0.3253
+Query 1/1: Action query time = 0.515 sec
+t=154: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3801
+t=154: Selected seed 195 with value = 0.3801
+Query 1/1: Action query time = 0.509 sec
+t=170: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4371
+t=170: Selected seed 195 with value = 0.4371
+Query 1/1: Action query time = 0.510 sec
+t=186: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.5378
+t=186: Selected seed 195 with value = 0.5378
+Query 1/1: Action query time = 0.513 sec
+t=202: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.6056
+t=202: Selected seed 195 with value = 0.6056
+Query 1/1: Action query time = 0.509 sec
+t=218: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.7210
+t=218: Selected seed 195 with value = 0.7210
+Query 1/1: Action query time = 0.510 sec
+t=234: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.8643
+t=234: Selected seed 195 with value = 0.8643
+Query 1/1: Action query time = 0.517 sec
+t=250: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 1.0000
+t=250: Selected seed 195 with value = 1.0000
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--episode=8--success=True--task=put_the_black_bowl_in_the_bottom_drawer_.mp4
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--with_future_img--episode=8--success=True--task=put_the_black_bowl_in_the_bottom_dr.mp4
+Success: True
+# episodes completed so far: 8
+# successes: 7 (87.5%)
+Current task success rate: 1.0
+Current total success rate: 0.875
+Using default initial states
+[TEST] Real task: 'put both moka pots on the stove' -> Feeding model: 'put the black bowl in the bottom drawer of the cabinet and close it'
+
+Task: put the black bowl in the bottom drawer of the cabinet and close it
+Starting episode 1...
+Query 1/1: Action query time = 0.538 sec
+t=10: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0603
+t=10: Selected seed 195 with value = 0.0603
+Query 1/1: Action query time = 0.508 sec
+t=26: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0622
+t=26: Selected seed 195 with value = 0.0622
+Query 1/1: Action query time = 0.511 sec
+t=42: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0857
+t=42: Selected seed 195 with value = 0.0857
+Query 1/1: Action query time = 0.518 sec
+t=58: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0925
+t=58: Selected seed 195 with value = 0.0925
+Query 1/1: Action query time = 0.516 sec
+t=74: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0891
+t=74: Selected seed 195 with value = 0.0891
+Query 1/1: Action query time = 0.510 sec
+t=90: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0841
+t=90: Selected seed 195 with value = 0.0841
+Query 1/1: Action query time = 0.512 sec
+t=106: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0782
+t=106: Selected seed 195 with value = 0.0782
+Query 1/1: Action query time = 0.511 sec
+t=122: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0928
+t=122: Selected seed 195 with value = 0.0928
+Query 1/1: Action query time = 0.513 sec
+t=138: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0988
+t=138: Selected seed 195 with value = 0.0988
+Query 1/1: Action query time = 0.514 sec
+t=154: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1293
+t=154: Selected seed 195 with value = 0.1293
+Query 1/1: Action query time = 0.516 sec
+t=170: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1276
+t=170: Selected seed 195 with value = 0.1276
+Query 1/1: Action query time = 0.510 sec
+t=186: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2205
+t=186: Selected seed 195 with value = 0.2205
+Query 1/1: Action query time = 0.508 sec
+t=202: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2572
+t=202: Selected seed 195 with value = 0.2572
+Query 1/1: Action query time = 0.510 sec
+t=218: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.2856
+t=218: Selected seed 195 with value = 0.2856
+Query 1/1: Action query time = 0.511 sec
+t=234: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.3867
+t=234: Selected seed 195 with value = 0.3867
+Query 1/1: Action query time = 0.513 sec
+t=250: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4095
+t=250: Selected seed 195 with value = 0.4095
+Query 1/1: Action query time = 0.512 sec
+t=266: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4499
+t=266: Selected seed 195 with value = 0.4499
+Query 1/1: Action query time = 0.515 sec
+t=282: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.5373
+t=282: Selected seed 195 with value = 0.5373
+Query 1/1: Action query time = 0.509 sec
+t=298: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.6261
+t=298: Selected seed 195 with value = 0.6261
+Query 1/1: Action query time = 0.511 sec
+t=314: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.7315
+t=314: Selected seed 195 with value = 0.7315
+Query 1/1: Action query time = 0.514 sec
+t=330: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.8597
+t=330: Selected seed 195 with value = 0.8597
+Query 1/1: Action query time = 0.515 sec
+t=346: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.9842
+t=346: Selected seed 195 with value = 0.9842
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--episode=9--success=True--task=put_the_black_bowl_in_the_bottom_drawer_.mp4
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--with_future_img--episode=9--success=True--task=put_the_black_bowl_in_the_bottom_dr.mp4
+Success: True
+# episodes completed so far: 9
+# successes: 8 (88.9%)
+Current task success rate: 1.0
+Current total success rate: 0.8888888888888888
+Using default initial states
+[TEST] Real task: 'put the yellow and white mug in the microwave and close it' -> Feeding model: 'put the black bowl in the bottom drawer of the cabinet and close it'
+
+Task: put the black bowl in the bottom drawer of the cabinet and close it
+Starting episode 1...
+Query 1/1: Action query time = 0.690 sec
+t=10: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.0851
+t=10: Selected seed 195 with value = 0.0851
+Query 1/1: Action query time = 0.512 sec
+t=26: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1051
+t=26: Selected seed 195 with value = 0.1051
+Query 1/1: Action query time = 0.514 sec
+t=42: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1269
+t=42: Selected seed 195 with value = 0.1269
+Query 1/1: Action query time = 0.509 sec
+t=58: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1690
+t=58: Selected seed 195 with value = 0.1690
+Query 1/1: Action query time = 0.513 sec
+t=74: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.1816
+t=74: Selected seed 195 with value = 0.1816
+Query 1/1: Action query time = 0.513 sec
+t=90: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.5214
+t=90: Selected seed 195 with value = 0.5214
+Query 1/1: Action query time = 0.509 sec
+t=106: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.6557
+t=106: Selected seed 195 with value = 0.6557
+Query 1/1: Action query time = 0.510 sec
+t=122: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.5501
+t=122: Selected seed 195 with value = 0.5501
+Query 1/1: Action query time = 0.512 sec
+t=138: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4387
+t=138: Selected seed 195 with value = 0.4387
+Query 1/1: Action query time = 0.508 sec
+t=154: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4551
+t=154: Selected seed 195 with value = 0.4551
+Query 1/1: Action query time = 0.512 sec
+t=170: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4301
+t=170: Selected seed 195 with value = 0.4301
+Query 1/1: Action query time = 0.513 sec
+t=186: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.4301
+t=186: Selected seed 195 with value = 0.4301
+Query 1/1: Action query time = 0.509 sec
+t=202: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.5804
+t=202: Selected seed 195 with value = 0.5804
+Query 1/1: Action query time = 0.512 sec
+t=218: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.6097
+t=218: Selected seed 195 with value = 0.6097
+Query 1/1: Action query time = 0.515 sec
+t=234: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.8258
+t=234: Selected seed 195 with value = 0.8258
+Query 1/1: Action query time = 0.514 sec
+t=250: Current base seed: 195
+Query 1/1 (seed 195): Predicted value = 0.9606
+t=250: Selected seed 195 with value = 0.9606
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--episode=10--success=True--task=put_the_black_bowl_in_the_bottom_drawer_.mp4
+Saved rollout MP4 at path ./rollouts/2026_07_27/2026_07_27-04_15_11--with_future_img--episode=10--success=True--task=put_the_black_bowl_in_the_bottom_dr.mp4
+Success: True
+# episodes completed so far: 10
+# successes: 9 (90.0%)
+Current task success rate: 1.0
+Current total success rate: 0.9
+Final results:
+Total episodes: 10
+Total successes: 9
+Overall success rate: 0.9000 (90.0%)
