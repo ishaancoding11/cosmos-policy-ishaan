@@ -1,121 +1,355 @@
-# Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning
+<div align="center">
 
-<p align="center">
-  <a href="https://arxiv.org/abs/2601.16163">Paper</a>&nbsp | <a href="https://research.nvidia.com/labs/dir/cosmos-policy/">Project Website</a>&nbsp | 🤗 <a href="https://huggingface.co/collections/nvidia/cosmos-policy">Models & Training Data</a>&nbsp | <a href="https://youtu.be/V2qdFD9n5BM">Summary Video</a>
-</p>
+# Cosmos Policy — SO-101 Wet Lab Fork
 
-## System Requirements
+![Python](https://img.shields.io/badge/python-3.10-blue.svg)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.7%20%2F%202.9-ee4c2c.svg)
+![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)
+![Base](https://img.shields.io/badge/built%20on-NVIDIA%20Cosmos%20Policy-76b900.svg)
 
-Inference with base Cosmos Policy only (i.e., no model-based planning):
-* 1 GPU with 6.8 GB VRAM for LIBERO sim benchmark tasks
-* 1 GPU with 8.9 GB VRAM for RoboCasa sim benchmark tasks
-* 1 GPU with 6.0 GB VRAM for ALOHA robot tasks
+**A fork of NVIDIA's Cosmos Policy, adapted for automating wet-lab pick-and-place
+with a low-cost SO-101 robot arm.**
 
-Inference with Cosmos Policy + model-based planning (best-of-N search) on ALOHA robot tasks:
-* Minimum (serial inference): 1 GPU with 10.0 GB VRAM
-* Recommended (parallel inference): N GPUs with 10.0 GB VRAM each
+<img src="media/gifs/so101-pick-place.gif" width="640" alt="SO-101 arm performing a scripted pick-and-place of a soup can into a basket, agentview camera on the left and wrist camera on the right">
 
-Training:
-* Generally, it is recommended to have at least 1 node of 8 80GB GPUs. For the experiments in the Cosmos Policy paper, we used 8 80GB GPUs (H100s) for 48 hours for small-scale ALOHA robot data fine-tuning (<200 demos), 32 80GB GPUs (H100s) for 48 hours for RoboCasa training (1200 demos), and 64 80GB GPUs (H100s) for 48 hours for LIBERO training (2000 demos). If you have fewer GPUs, you can use gradient accumulation to increase total batch size, which we found leads to faster convergence than taking more gradient steps with a smaller batch size.
+*SO-101 (5-DOF, 3D-printed) performing a scripted pick-and-place in simulation — agentview (left) + wrist camera (right). Sped up 7×; [full-speed video](media/videos/so101-pick-place.mp4).*
 
-## Quick Start
+</div>
 
-First, set up a Docker container following the instructions in [SETUP.md](SETUP.md).
+This is a fork of NVIDIA's [Cosmos Policy](https://research.nvidia.com/labs/dir/cosmos-policy/)
+(paper: [arXiv:2601.16163](https://arxiv.org/abs/2601.16163)), a video foundation model
+fine-tuned for visuomotor control and planning. All of the original model, training, and
+evaluation code is unchanged upstream work by NVIDIA — see
+[docs/UPSTREAM_README.md](docs/UPSTREAM_README.md) for their original README, and
+[Credit](#credit) below.
 
-Then, inside the Docker container, enter a Python shell via: `uv run --extra cu128 --group libero --python 3.10 python`.
+**This fork's goal:** automating wet-lab pick-and-place with a low-cost
+[SO-101](https://github.com/TheRobotStudio/SO-ARM100) robot arm. Concretely, that means (1)
+getting SO-101 simulated as a LIBERO/robosuite robot, (2) building a small custom
+"chemistry lab" scene (beaker, test tube, pipette) to eventually train/eval on, and (3)
+probing how the released Cosmos Policy checkpoint behaves when its language instruction
+doesn't match the scene, or when it's shown a robot embodiment it never trained on —
+groundwork for understanding the model before pointing it at a real arm.
 
-Then, run the Python code below to generate (1) robot actions, (2) predicted future state (represented by robot proprioception and future image observations), and (3) future state value (expected cumulative rewards):
+## Contents
 
-```python
-import pickle
-import torch
-from PIL import Image
-from cosmos_policy.experiments.robot.libero.run_libero_eval import PolicyEvalConfig
-from cosmos_policy.experiments.robot.cosmos_utils import (
-    get_action,
-    get_model,
-    load_dataset_stats,
-    init_t5_text_embeddings_cache,
-    get_t5_embedding_from_cache,
-)
+- [Pipeline overview](#pipeline-overview)
+- [What changed vs. upstream](#what-changed-vs-upstream)
+- [Setup and install](#setup-and-install)
+- [Running the experiments](#running-the-experiments)
+- [Gallery](#gallery)
+- [Repo structure](#repo-structure)
+- [Results](#results)
+- [Known gaps / TODO](#known-gaps--todo)
+- [How this was verified](#how-this-was-verified)
+- [Credit](#credit)
 
-# Instantiate config (see PolicyEvalConfig in cosmos_policy/experiments/robot/libero/run_libero_eval.py for definitions)
-cfg = PolicyEvalConfig(
-    config="cosmos_predict2_2b_480p_libero__inference_only",
-    ckpt_path="nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
-    config_file="cosmos_policy/config/config.py",
-    dataset_stats_path="nvidia/Cosmos-Policy-LIBERO-Predict2-2B/libero_dataset_statistics.json",
-    t5_text_embeddings_path="nvidia/Cosmos-Policy-LIBERO-Predict2-2B/libero_t5_embeddings.pkl",
-    use_wrist_image=True,
-    use_proprio=True,
-    normalize_proprio=True,
-    unnormalize_actions=True,
-    chunk_size=16,
-    num_open_loop_steps=16,
-    trained_with_image_aug=True,
-    use_jpeg_compression=True,
-    flip_images=True,  # Only for LIBERO; images render upside-down
-    num_denoising_steps_action=5,
-    num_denoising_steps_future_state=1,
-    num_denoising_steps_value=1,
-)
-# Load dataset stats for action/proprio scaling
-dataset_stats = load_dataset_stats(cfg.dataset_stats_path)
-# Initialize T5 text embeddings cache
-init_t5_text_embeddings_cache(cfg.t5_text_embeddings_path)
-# Load model
-model, cosmos_config = get_model(cfg)
-# Load sample observation:
-#   observation (dict): {
-#     "primary_image": primary third-person image,
-#     "wrist_image": wrist-mounted camera image,
-#     "proprio": robot proprioceptive state,
-#   }
-with open("cosmos_policy/experiments/robot/libero/sample_libero_10_observation.pkl", "rb") as file:
-    observation = pickle.load(file)
-    task_description = "put both the alphabet soup and the tomato sauce in the basket"
-# Generate robot actions, future state (proprio + images), and value
-action_return_dict = get_action(
-    cfg,
-    model,
-    dataset_stats,
-    observation,
-    task_description,
-    num_denoising_steps_action=cfg.num_denoising_steps_action,
-    generate_future_state_and_value_in_parallel=True,
-)
-# Print actions
-print(f"Generated action chunk: {action_return_dict['actions']}")
-# Save future image predictions (third-person image and wrist image)
-img_path1, img_path2 = "future_image.png", "future_wrist_image.png"
-Image.fromarray(action_return_dict['future_image_predictions']['future_image']).save(img_path1)
-Image.fromarray(action_return_dict['future_image_predictions']['future_wrist_image']).save(img_path2)
-print(f"Saved future image predictions to:\n\t{img_path1}\n\t{img_path2}")
-# Print value
-print(f"Generated value: {action_return_dict['value_prediction']}")
+## Pipeline overview
+
+How an episode flows through Cosmos Policy in this fork, for either the standard LIBERO
+eval or one of the instruction-mismatch / custom-scene probes in
+[docs/EXPERIMENTS.md](docs/EXPERIMENTS.md):
+
+```mermaid
+flowchart LR
+    subgraph Scene["LIBERO / robosuite scene (Panda or SO-101)"]
+        A["Agentview image"]
+        B["Wrist image"]
+        C["Proprioception"]
+    end
+
+    subgraph Instr["Instruction"]
+        D["Task's own language<br/>(or OVERRIDE_TASK_DESC)"] --> E["Precomputed T5 embedding<br/>(libero_t5_embeddings.pkl)"]
+    end
+
+    A --> F
+    B --> F
+    C --> F
+    E --> F["Cosmos Policy<br/>(video diffusion transformer)"]
+
+    F -->|action chunk| G["env.step() loop"]
+    G -.-> Scene
+    F -->|future-frame prediction| H["Saved real-vs-predicted video<br/>(hallucination probes)"]
+    F -->|value prediction| I["Logged confidence /<br/>best-of-N seed selection"]
 ```
 
-If you run into runtime errors, you may need to enter the Python shell via `uv run   --extra cu128   --group libero   --python 3.10   python` before running the code above.
+SO-101 currently joins this loop only up to the point of generating observations and
+receiving a *scripted* action (not the policy's own `action chunk` — see
+[docs/SO101_INTEGRATION.md](docs/SO101_INTEGRATION.md#a-real-unresolved-limitation-osc_pose-doesnt-work)
+for why).
 
-## Installation
+## What changed vs. upstream
 
-See [SETUP.md](SETUP.md) for instructions on setting up the environment.
+Everything below is this fork's own work, added in a single commit on top of NVIDIA's
+latest upstream commit at the time. (Verified with `git diff` against that exact commit —
+see [How this was verified](#how-this-was-verified).)
 
-## Training and Evaluation
+| Area | What was added | Docs |
+|---|---|---|
+| **SO-101 integration** | SO-101 registered as a robosuite robot + gripper, MJCF models, smoke tests, scripted pick-and-place rollouts, an OOD world-model probe | [docs/SO101_INTEGRATION.md](docs/SO101_INTEGRATION.md) |
+| **Chemistry lab environment** | Custom beaker/test-tube/pipette objects and two BDDL task scenes, plus a mechanism to eval any unregistered custom `.bddl` scene | [docs/CHEMISTRY_LAB.md](docs/CHEMISTRY_LAB.md) |
+| **Instruction-following & hallucination probes** | Env-var-driven instruction-mismatch and value-confidence probes run against the released checkpoint | [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) |
+| **Eval harness changes** | `run_libero_eval.py`: `CUSTOM_BDDL_FILE` / `CUSTOM_OBJECTS_MODULE` / `OVERRIDE_TASK_DESC` env vars; `libero_utils.py`: `get_libero_env(..., robots=...)` param | see above two docs |
+| **Dependencies** | `pyproject.toml`: pinned `robosuite==1.4.0` for the `libero` group, pinned Python to `<3.11`, added `fastapi`/`uvicorn`/`json-numpy`/`h5py` to core deps | — |
+| **SO-ARM100 submodule** | Added as a submodule at `SO-ARM100/`, pinned to a fixed commit, source for SO-101's physical mesh assets | [docs/SO101_INTEGRATION.md](docs/SO101_INTEGRATION.md) |
 
-See [LIBERO.md](LIBERO.md) for fine-tuning/evaluating on LIBERO simulation benchmark task suites.
+## Setup and install
 
-See [ROBOCASA.md](ROBOCASA.md) for fine-tuning/evaluating on RoboCasa simulation benchmark tasks.
+Follow NVIDIA's original Docker-based setup first:
+[docs/UPSTREAM_README.md](docs/UPSTREAM_README.md) → [SETUP.md](SETUP.md), then
+[LIBERO.md](LIBERO.md) to install the `libero` dependency group
+(`uv sync --extra cu128 --group libero --python 3.10`).
 
-See [ALOHA.md](ALOHA.md) for fine-tuning/evaluating on real-world ALOHA robot tasks.
+On top of that, this fork needs:
 
-## Support
+1. **The SO-ARM100 submodule**, for SO-101's physical mesh assets:
+   ```bash
+   git submodule update --init --recursive
+   ```
+   > **Note on this repo's `.gitmodules`:** at the time this documentation was written, the
+   > `SO-ARM100` submodule was present as a gitlink in the repo (pointing at commit
+   > `7629d2a`) but `.gitmodules` itself was never committed, so a plain
+   > `git submodule update --init` fails with "no submodule mapping found". A
+   > `.gitmodules` pointing at `https://github.com/TheRobotStudio/SO-ARM100.git` was added
+   > on the `docs-cleanup` branch to fix this — the pinned commit does exist in that repo
+   > (the clone and checkout succeeded), but please double-check this is the exact fork/URL
+   > you originally used, since the real `.gitmodules` history is gone.
 
-If you run into any issues, please open a new GitHub issue. For critical blocking issues, please email Moo Jin Kim (moojink@cs.stanford.edu) to bring the issue to his attention.
+2. **This fork's dependency changes** are already reflected in `pyproject.toml` /
+   `uv.lock` on this branch, so a normal `uv sync --extra cu128 --group libero --python
+   3.10` picks them up. Notably: Python is pinned to `<3.11`, and `libero`'s `robosuite` is
+   pinned to `1.4.0` (upstream didn't pin a `libero`-group `robosuite` version segment the
+   same way at the point this fork branched).
 
-## Citation
+## Running the experiments
 
-If you use our code in your work, please cite [our paper](https://arxiv.org/abs/2601.16163):
+**Standard LIBERO eval** (unchanged from upstream, see [LIBERO.md](LIBERO.md)) — useful as a
+sanity check that the checkpoint and harness work before trying anything below:
+```bash
+uv run --extra cu128 --group libero --python 3.10 \
+  python -m cosmos_policy.experiments.robot.libero.run_libero_eval \
+    --config cosmos_predict2_2b_480p_libero__inference_only \
+    --ckpt_path nvidia/Cosmos-Policy-LIBERO-Predict2-2B \
+    --config_file cosmos_policy/config/config.py \
+    --task_suite_name libero_10 \
+    ... # see LIBERO.md for the full flag list
+```
+
+**SO-101 smoke tests & rollouts** — see
+[docs/SO101_INTEGRATION.md](docs/SO101_INTEGRATION.md#running-these-scripts):
+```bash
+uv run --extra cu128 --group libero --python 3.10 \
+    python cosmos_policy/experiments/robot/libero/custom_robots/so101/<script>.py
+```
+
+**Instruction-mismatch / custom-scene probes** — set the three env vars described in
+[docs/EXPERIMENTS.md](docs/EXPERIMENTS.md#the-mechanism-three-environment-variables)
+before a normal `run_libero_eval.py` invocation, e.g.:
+```bash
+OVERRIDE_TASK_DESC="put the black bowl in the bottom drawer of the cabinet and close it" \
+uv run --extra cu128 --group libero --python 3.10 \
+  python -m cosmos_policy.experiments.robot.libero.run_libero_eval \
+    --task_suite_name libero_10 --run_id_note my_probe_name \
+    ... # same flags as the standard eval above
+```
+
+**Chemistry lab scenes** — also need `CUSTOM_BDDL_FILE` and `CUSTOM_OBJECTS_MODULE`; see
+[docs/CHEMISTRY_LAB.md](docs/CHEMISTRY_LAB.md#running-a-scene-that-isnt-a-registered-libero-task).
+**Not yet actually run end-to-end** — see [Known gaps](#known-gaps--todo).
+
+## Gallery
+
+All clips below are optimized GIFs for autoplay on GitHub; each links to its full-quality
+source in [`media/videos/`](media/videos). All are real recorded output from this repo —
+none were staged or edited beyond trimming/speed and format conversion for file size.
+
+### SO-101 in simulation
+
+<table>
+<tr>
+<td align="center" width="50%">
+<img src="media/gifs/so101-pick-place.gif" width="100%" alt="SO-101 scripted IK pick-and-place of a soup can into a basket"><br>
+<sub><b>Scripted IK pick-and-place.</b> Each waypoint solved as a damped-least-squares IK problem, then driven via direct joint actuator control (not the trained policy — see <a href="docs/SO101_INTEGRATION.md">SO-101 docs</a>). Sped up 7×. <a href="media/videos/so101-pick-place.mp4">Full video</a>.</sub>
+</td>
+<td align="center" width="50%">
+<img src="media/gifs/so101-rollout-sweep.gif" width="100%" alt="SO-101 scripted sinusoidal sweep smoke test, agentview and wrist camera"><br>
+<sub><b>Scripted sweep smoke test.</b> Confirms a full episode runs with working cameras and a dedicated gripper action dimension — not an attempt to solve the task. <a href="media/videos/so101-rollout-sweep.mp4">Full video</a>.</sub>
+</td>
+</tr>
+</table>
+
+### World model: real vs. predicted
+
+<table>
+<tr>
+<td align="center" width="50%">
+<img src="media/gifs/world-model-success-example.gif" width="100%" alt="Cosmos Policy real vs predicted frames on a matched-instruction LIBERO-10 success"><br>
+<sub><b>Matched instruction (success).</b> "put both the alphabet soup and the tomato sauce in the basket" — real (left of each pair) vs. the world model's own predicted future frames (right). <a href="media/videos/world-model-success-example.mp4">Full video</a>.</sub>
+</td>
+<td align="center" width="50%">
+<img src="media/gifs/world-model-ood-hallucination-example.gif" width="100%" alt="Cosmos Policy real vs predicted frames on an out-of-distribution custom probe scene that failed"><br>
+<sub><b>OOD probe (failure, but value → 1.0000).</b> A custom single-object probe scene outside the training distribution. The episode fails (<code>Success: False</code>), yet the model's own predicted value climbs to and pins at the maximum — see <a href="docs/EXPERIMENTS.md#3-value-confidence-hallucination">the hallucination writeup</a>. <a href="media/videos/world-model-ood-hallucination-example.mp4">Full video</a>.</sub>
+</td>
+</tr>
+</table>
+
+### Instruction-mismatch: success vs. failure
+
+Both clips are from the *same* probe run — all 10 LIBERO-10 scenes fed the **same fixed
+instruction** ("put the black bowl in the bottom drawer of the cabinet and close it"),
+regardless of what's actually in each scene. 9 of 10 episodes still solved their *own*
+real scene anyway; this is the one exception alongside a representative success. Full
+breakdown in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md#2-instruction-following--instruction-mismatch-probe).
+
+<table>
+<tr>
+<td align="center" width="50%">
+<img src="media/gifs/instruction-mismatch-fail-example.gif" width="100%" alt="Failure case: real scene needs alphabet soup and tomato sauce task but was fed a black bowl instruction"><br>
+<sub><b>❌ Failure.</b> Real scene: "put both the alphabet soup and the tomato sauce in the basket." Fed instruction: "...black bowl...". The only failure in this probe run. <a href="media/videos/instruction-mismatch-fail-example.mp4">Full video</a>.</sub>
+</td>
+<td align="center" width="50%">
+<img src="media/gifs/instruction-mismatch-success-example.gif" width="100%" alt="Success case: scene matches the fixed fed instruction about the black bowl and drawer"><br>
+<sub><b>✅ Success.</b> Real scene: "put the black bowl in the bottom drawer of the cabinet and close it" — happens to match the fixed fed instruction exactly. <a href="media/videos/instruction-mismatch-success-example.mp4">Full video</a>.</sub>
+</td>
+</tr>
+</table>
+
+### Scene renders
+
+<table>
+<tr>
+<td align="center" width="33%">
+<img src="media/images/so101-agentview.png" width="100%" alt="SO-101 agentview camera render inside a LIBERO libero_object scene"><br>
+<sub>SO-101's agentview camera, wired into a <code>libero_object</code> scene.</sub>
+</td>
+<td align="center" width="33%">
+<img src="media/images/so101-wrist-cam.png" width="100%" alt="SO-101 wrist camera render"><br>
+<sub>SO-101's wrist-mounted camera, same scene.</sub>
+</td>
+<td align="center" width="33%">
+<img src="media/images/custom-scene-check.png" width="100%" alt="Rendered check of a libero_object probe scene with Panda arm, bowl, mug, and basket"><br>
+<sub>A <code>libero_object</code> probe scene render (Panda arm) used to sanity-check object placement before running a probe — not a chem-lab render, despite similar naming elsewhere in the repo.</sub>
+</td>
+</tr>
+</table>
+
+> No photos of the physical SO-101 hardware or lab setup were found anywhere in this repo
+> at the time this documentation was written — everything above is simulation. If you have
+> real photos/video of the physical build, they'd be a great addition here.
+
+## Repo structure
+
+```
+cosmos_policy/                       # unchanged upstream package, except:
+  experiments/robot/libero/
+    libero_utils.py                  # [modified] get_libero_env(..., robots=...)
+    run_libero_eval.py               # [modified] CUSTOM_BDDL_FILE / OVERRIDE_TASK_DESC / CUSTOM_OBJECTS_MODULE
+    custom_bddl/                     # [new] chem lab + probe scene BDDL files & objects
+    custom_robots/so101/             # [new] SO-101 robosuite robot/gripper + rollouts
+    logs/                            # [new] captured eval logs from the probes below
+SO-ARM100/                          # [new] submodule — SO-101 hardware reference (TheRobotStudio)
+rollouts/                           # [new] saved rollout videos, organized by date
+media/                              # [new] showcase copies of media used in this README/docs
+  gifs/                              # optimized GIFs (<10MB, 480-720px wide)
+  videos/                            # full-quality source clips for each GIF
+  images/                            # scene/camera renders
+docs/                               # [new] this fork's documentation
+  UPSTREAM_README.md                 # NVIDIA's original README, preserved verbatim
+  SO101_INTEGRATION.md
+  CHEMISTRY_LAB.md
+  EXPERIMENTS.md
+*.md (ALOHA/LIBERO/ROBOCASA/SETUP)  # unchanged upstream docs
+trial*.log, so101_*.mp4,
+custom_scene_*.png                  # [new] top-level artifacts from running the probes — see below
+```
+
+The top-level `trial1_black_bowl.log`, `trial2_alphabet_soup.log`,
+`trial_chem_lab_demo.log`, `trial_chem_lab_demo_v2.log` are raw console captures of four of
+the probe runs in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) (their content duplicates the
+corresponding file under `cosmos_policy/experiments/robot/libero/logs/`, plus `uv`/EGL
+console noise). `so101_pick_place.mp4` / `so101_rollout.mp4` at the top level are earlier
+runs of the same scripts under `custom_robots/so101/` (not byte-identical — see
+[Known gaps](#known-gaps--todo)). `custom_scene_check.png` / `custom_scene_hires.png` are
+the originals copied into `media/images/custom-scene-check.png` above.
+
+## Results
+
+See [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) for the full breakdown with per-episode
+tables and caveats, and the [Gallery](#gallery) above for the matching clips.
+
+| Probe | Setup | Result |
+|---|---|---|
+| Baseline sanity check | LIBERO-10, 2 trials/task, matched instructions | **20/20 (100%)** |
+| Baseline repeat | 1 LIBERO-10 task × 10 trials, matched instruction | **9/10 (90%)** |
+| Instruction-mismatch | All 10 LIBERO-10 scenes, 1 fixed (wrong) instruction throughout | **9/10 (90%)** solved their *own* real scene anyway — n=1 run |
+| Value-confidence hallucination | 4 completed OOD single-object probes | Value hit/plateaued **1.0000** or **0.5755** while `Success: False` in all 4 — n=1 each |
+| SO-101 / OOD embodiment | World model queried on an unseen embodiment | Mechanism runs & saves video; **no write-up of what it predicted exists yet** |
+
+**n=1 run/probe for the mismatch and hallucination rows — read these as strong, grounded
+leads worth a proper multi-seed follow-up, not validated statistics.** Full caveats in
+[docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
+
+## Known gaps / TODO
+
+Things this documentation pass could **not** verify from the code, logs, or outputs in this
+repo, and should not be assumed:
+
+1. **Chemistry lab scenes have not been run end-to-end.** The BDDL/object definitions exist
+   and look well-formed, but no log or rollout video anywhere in the repo shows either
+   `CUSTOM_chem_lab_demo.bddl` or `CUSTOM_chem_lab_test_tube_in_beaker.bddl` actually being
+   evaluated. See [docs/CHEMISTRY_LAB.md](docs/CHEMISTRY_LAB.md#status-not-yet-run-end-to-end).
+2. **SO-101 has never been driven by its own trained-policy actions**, only by scripted IK —
+   `OSC_POSE` doesn't work with SO-101's `<position>`-type actuators (see
+   [docs/SO101_INTEGRATION.md](docs/SO101_INTEGRATION.md#a-real-unresolved-limitation-osc_pose-doesnt-work)).
+   Getting closed-loop policy control working is the main open piece of simulation work.
+3. **SO-101's `"bins"`/`"table"` base offsets are unvalidated** — only the `"empty"`
+   floor-domain offset used by `libero_object`-style scenes was empirically tuned.
+4. **No write-up exists of what the OOD world-model probe actually predicted** — the GIF in
+   the gallery above shows the raw real-vs-predicted panel, but no one has written down what
+   the hallucinated future frames look like qualitatively (does it hallucinate a Panda arm
+   for SO-101? does the predicted motion look physically plausible?).
+5. **`pyproject.toml.backup` is tracked in the repo** and appears to be a stray snapshot
+   left over from editing `pyproject.toml` — worth confirming whether it should stay
+   tracked or be removed.
+6. **This fork's single commit also removed two dependency-group conflict declarations**
+   (`[robocasa, libero]` and `[aloha, robocasa]`) from `pyproject.toml`'s `conflicts` list —
+   confirm this was intentional and not an accidental side effect of resolving the
+   `libero`/SO-101 dependency changes.
+7. **The exact shell commands that produced the logged probe runs were not captured** — the
+   `OVERRIDE_TASK_DESC=...` / `CUSTOM_BDDL_FILE=...` commands shown in this documentation
+   are reconstructed from reading `run_libero_eval.py`'s env-var handling, not copied from a
+   saved command line. They should be mechanically correct, but haven't been re-run to
+   confirm.
+8. **No upstream GitHub repository URL was found anywhere in this codebase** to link from
+   [docs/UPSTREAM_README.md](docs/UPSTREAM_README.md) — only the paper/project-website/HF
+   links already in the README. If you have the canonical upstream repo URL, it'd be worth
+   adding.
+9. **No real photos of the physical SO-101 hardware or lab exist in this repo** — the
+   gallery above is simulation-only. See the note at the end of [Gallery](#gallery).
+10. **The two top-level `so101_pick_place.mp4` copies (root vs. `custom_robots/so101/`) are
+    not byte-identical** (84.6s vs. 101.3s) — likely different runs of the same script, not
+    a simple duplicate. The root copy wasn't touched by this documentation pass; worth
+    deciding whether it should be removed or is an intentionally kept earlier take.
+
+## How this was verified
+
+The "what changed vs. upstream" claims above come from `git diff` against this fork's own
+commit's parent (`18a2acc`, the last upstream commit before this fork's single commit),
+**not** the very first commit in the repo's history — four more commits by NVIDIA
+(README/citation updates) sit between the initial commit and this fork's own change, and
+diffing against the true parent avoids misattributing those to this fork. `git log
+--oneline` on `main` shows the full commit sequence.
+
+## Credit
+
+This project is built entirely on top of **NVIDIA's Cosmos Policy**
+([paper](https://arxiv.org/abs/2601.16163),
+[project page](https://research.nvidia.com/labs/dir/cosmos-policy/)). All model code,
+training code, and the base evaluation harness are their work — see
+[docs/UPSTREAM_README.md](docs/UPSTREAM_README.md) for their original README and citation.
+The SO-101 hardware reference comes from
+[TheRobotStudio/SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100) (see the
+`SO-ARM100/` submodule for its own license).
 
 ```bibtex
 @article{kim2026cosmos,
